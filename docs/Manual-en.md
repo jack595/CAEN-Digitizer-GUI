@@ -1,14 +1,102 @@
-# DT5751 Acquisition and Analysis Manual
+# CAEN Digitizer Readout 3.0.0
 
-DT5751 2.1.20 · Light yield 1.3.5 · © 2026 Xiaojie Luo and ChatGPT
+DT5751 + DT5742 · © 2026 Xiaojie Luo and ChatGPT
 
-## 1. Install and connect
+Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 light yield. Version 3 installs separately and copies earlier preferences at first launch.
+
+**Use WaveDump waveform recording firmware. CoMPASS DPP firmware is incompatible. Setup does not flash the board.**
+
+Power the board and connect directly over USB. Look for CAEN Desktop Waveform Digitizers Carrier in Device Manager. If absent check power, cable and the Windows setupapi.dev.log, then rerun setup. Close other readers including WaveDump. Select the model at startup, connect and verify the serial number.
+
+DT5742 instructions come first. The DT5751 section includes hardware coincidence, counting, light yield and ROOT conversion. Screenshots use demo data.
+
+[DT5742](https://caen.it/products/dt5742/) · [DT5751](https://caen.it/products/dt5751/)
+
+## DT5742 · Your first waveform
+
+![DT5742 wave](images/742-wave-en.png)
+
+Open DT5742, connect USB 0 and verify the model. Group 0 covers CH0–7 and group 1 covers CH8–15. For a first check enable both groups, 1 GS/s, 1024 samples and Software. Select visible channels, turn recording off, start monitoring and send a software trigger or enable periodic requests at 10 Hz. A baseline and advancing event count confirm readout.
+
+Choose 5, 2.5 or 1 GS/s, or 750 MS/s where supported. The available lengths are 136, 256, 520 and 1024 samples. Divide length by rate for duration. At 1024 samples this gives 204.8 ns at 5 GS/s or 1024 ns at 1 GS/s. Right-drag to zoom, left-drag to pan and double-click to reset. Use F11 in the detached waveform window. Freeze holds only the display.
+
+## DT5742 · Baseline, thresholds and clipping
+
+![DT5742 offset](images/742-offset-en.png)
+
+Stop acquisition and set each polarity. In Baseline & Offset choose Keep, Target ADC or manual DAC. Start near 1024 ADC for positive pulses or 3072 for negative pulses. Apply and calibrate. Measure only preserves offsets. Reapply targets after reconnecting.
+
+Wave ADC is the corrected trace baseline. HW ADC is the discriminator baseline. Enter a positive threshold above noise and below pulse height. Add it to the baseline for positive pulses or subtract it for negative pulses. Raw samples at 0 or 4095 flag the event once per channel. Stop and lower the baseline for upper clipping or raise it for lower clipping.
+
+## DT5742 · Self trigger and software coincidence
+
+![DT5742 trigger](images/742-trigger-en.png)
+
+Choose Self trigger, 1 GS/s and 1024 samples with both groups enabled. Hardware OR sources share polarity. For positive CH1 and CH9 pulses start with CH1 alone as the source, set both positive and calibrate. Try 150 ADC only if both pulses comfortably exceed it. Compatible boards also support self triggering at 750 MS/s. Use TRG-IN for external triggers or TR0 for fast triggering with optional trigger traces.
+
+Enable Software AND and choose 2–16 members. At least one crossing from each must fit in one inclusive window. Turn Save matches only off for diagnosis. At about 70 ns crossing separation with zero corrections, expect rejection at 64 ns and acceptance at 128 ns. Compare matches to acquired events. Show matches only affects the display.
+
+## DT5742 · Timing histogram and Gaussian fit
+
+![DT5742 timing](images/742-timing-en.png)
+
+Enable Timing. Choose blue A = CH1 and orange B = CH9. Select Both +, 20 ADC on each, zero delays and CFD 50%. Check that the first 20 ns contain a flat baseline. Start monitoring. A B pulse arriving 70 ns later peaks near +70 ns. Swap A/B to reverse the sign.
+
+Corrected Δt = (tB − delayB) − (tA − delayA). Set B delay to 70 ns to center this peak near zero. Timing is independent of AND. Use Windows & fit to set gates, binning and fit limits. Read μ as peak location and σ as the spread of differences. Inspect χ²/ndf and the fit interval. Apply & start segment keeps earlier results during recording. Export CSV after stopping.
+
+## DT5742 · Coincidence matrix
+
+![DT5742 matrix](images/742-matrix-en.png)
+
+Enable the matrix and check the analysis thresholds and coincidence window. Rows are references i and columns are measurements j. P(j∣i) divides coincidences by valid times on i, so reversing direction may change the denominator. The matrix uses one selected time per channel. Software AND considers multiple crossings. Click a cell while stopped to choose a Timing pair.
+
+## DT5742 · Occupancy
+
+![DT5742 occ](images/742-occ-en.png)
+
+Set the absolute baseline and signal gates, polarity and relative threshold. Signal end zero extends to record end. Occupancy divides valid traces crossing at least once by all valid traces. Select a channel to inspect its trend. Trigger selection biases the sample. Use an independent trigger for random occupancy.
+
+## DT5742 · Charge spectra and PSD/TTR
+
+![DT5742 psd](images/742-psd-en.png)
+
+Enable analysis and select a channel. Baseline and search windows start from the waveform origin. Total and Tail gates are relative to the peak in ns. Keep Tail inside Total. The integral is the polarity-corrected baseline-subtracted ADC sum times sample spacing. TTR = Tail / Total requires positive Total. Inspect the 2D distribution. Shorten gates or adjust trigger placement if the integral extends beyond the record.
+
+## DT5742 · Mean traces
+
+![DT5742 avg](images/742-avg-en.png)
+
+Choose a channel and align to CFD for pulse shape comparisons. A rolling length of zero selects cumulative averaging. Area normalization uses the full mean trace. Shading shows the standard error of the mean. Samples outside the aligned record are zero-filled. PSD and Average follow the save filter by default. Other modules initially use all acquired events.
+
+## DT5742 · Waveform counter
+
+![DT5742 rates](images/742-rates-en.png)
+
+Enable counting, choose channels and gates and start monitoring. OR uses selected members. For AND configure Software AND on the trigger page first. Timed stop applies to a single run. The observed rate includes dead time. DT5751 MHz counter results do not apply here.
+
+## DT5742 · Files and cycles
+
+![DT5742 cycles](images/742-cycles-en.png)
+
+Pick a writable parent folder, enable Record data and start recording. DAT and TXT save selected channels as calibrated floating-point ADC values independently of visibility. TXT uses seven header lines per event and one sample per line. Multiply the zero-based index by the sample interval in ns. BIN.GZ preserves raw events and calibration tables. Analysis only requires an enabled module and saves no waveforms.
+
+Set cycle duration, sleep and count. Defaults are ten minutes and zero sleep. Count zero runs until stopped. Each cycle closes before the next. Copy whole folders including DT5742.json, event_index.csv and calibration files. Review timing_segments.csv per run and cycle_timing.csv per batch.
+
+## DT5742 · Replay and diagnostics
+
+![DT5742 offline](images/742-offline-en.png)
+
+After stopping, open a complete run folder to browse or repeat analysis. Discarded waveforms cannot be restored. Header time tags may repeat. Check both group tags. A recording.inprogress marker indicates a potentially incomplete recording.
+
+If no events arrive, try Software first and check groups and sources. For an empty histogram check A/B validity, polarity, gates, thresholds, filters and overflow. For a full queue lower the rate or save fewer channels. Replay of 1,352 CH1/CH9 events gave a mean near 70.31 ns. Verify short records, fast triggers and sustained throughput on the target system.
+
+## DT5751 · 1. Install and connect
 
 Use a four-input CAEN DT5751 in normal 1 GS/s waveform mode with **D-WAVE (Waveform Recording) firmware**, the firmware used by WaveDump. CoMPASS DPP firmware, including DPP-PSD, is incompatible. This application computes PSD on the PC from recorded samples. Check the board information in the vendor tool if the installed firmware is unknown. The installer sets up the PC; it does not flash the board.
 
-1. Choose the standard x64 installer for Windows 10/11. Allow elevation to install the CAEN USB driver and Microsoft runtimes. On Windows 7 SP1 x64, use the Win7 installer on a PC with a working compatible CAEN USB driver and OpenGL graphics driver. The Win7 build passed import checks; native Win7 installation and USB readout still need verification on the target PC.
+1. Choose DT5751 in the launcher.
 2. For the optional browser analysis, select **Full** or tick **Light yield offline analysis** during installation. Use a modern Edge or Chrome browser for the plugin.
-3. Power the digitizer, connect it directly by USB and close WaveDump, CoMPASS or any other process holding the device. Launch DT5751, select USB index 0 for the first board and click **Connect**. Confirm model, serial and ROC/AMC in the connection details.
+3. Power the digitizer, connect it directly by USB and close WaveDump, CoMPASS or any other process holding the device. Open DT5751, select USB index 0 for the first board and click **Connect**. Confirm model, serial and ROC/AMC in the connection details.
 4. Connect detector pulses to analog CH0–CH3. Check signal amplitude, polarity and termination against the specifications of your particular DT5751. TRG-IN is a separate external logic input.
 
 ## 2. Read your first waveform

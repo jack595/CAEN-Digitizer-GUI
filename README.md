@@ -1,41 +1,38 @@
-# CAEN DT5751 Readout GUI
+# CAEN Digitizer Readout 3.0.0 · DT5751 & DT5742
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-View four detector waveforms together, measure coincidence rates and follow pulse-shape spectra while acquiring data over USB.
+One installer for two digitizers. Select the board at launch and monitor traces, pulse timing and spectra.
 
-**v2.1.20**　 [Windows 10/11 x64](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v2.1.20/DT5751_Setup_v2.1.20.exe)　·　[Windows 7 SP1 x64](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v2.1.20/DT5751_Setup_Win7_x64_v2.1.20.exe)　·　[User manual](docs/Manual-en.md)　·　[PDF](docs/Manual-en.pdf)
+**[Windows 10/11 x64 · v3.0.0](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_v3.0.0.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/SHA256SUMS.txt)
 
-**Before installing**　The board needs the D-WAVE Waveform Recording firmware used by WaveDump. CoMPASS DPP firmware (including DPP-PSD) is incompatible. Windows 7 requires an existing compatible CAEN USB driver.
+![DT5742 · DEMO](docs/images/742-wave-en.png)
 
-![Four simulated input pulses overlaid on the live waveform display](docs/images/acquisition-en.png)
+Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 light yield. Version 3 installs separately and copies earlier preferences at first launch.
 
-## Start at the bench
+**Use WaveDump waveform recording firmware. CoMPASS DPP firmware is incompatible. Setup does not flash the board.**
 
-| Task | Where to start |
-| --- | --- |
-| Read the first waveform | [Connect, apply settings, start monitoring, then send a software trigger](docs/Manual-en.md#2-read-your-first-waveform) |
-| Record coincident waveforms | [Select the participating channels and coincidence window](docs/Manual-en.md#4-measure-a-coincidence) |
-| Measure trigger rate | [Run single-channel, OR or AND counting and export CSV](docs/Manual-en.md#10-counter) |
-| Record a sequence of runs | [Set cycle duration, sleep time, data format and destination](docs/Manual-en.md#5-record-repeat-and-replay) |
-| Monitor pulse shape | [Choose baseline, total and tail gates for live PSD/TTR](docs/Manual-en.md#6-analyze-pulses-with-psdttr) |
-| Check detector occupancy | [Count waveforms crossing threshold in a chosen window](docs/Manual-en.md#7-monitor-occupancy) |
-| Compare light yield | [Fit peaks and compare aligned mean waveforms in the optional plugin](docs/Manual-en.md#8-compare-light-yield-offline) |
-| Convert recorded BIN to ROOT | [Build and run BinaryFileV2ToROOT](docs/Manual-en.md#9-convert-recorded-waveforms-to-root) |
+| Model | Trigger and analysis |
+|---|---|
+|DT5742|16 channels + TR0, hardware OR, software AND, timing, matrix, averaging and observed rates|
+|DT5751|4 channels, hardware AND/OR, MHz counter and optional light yield|
 
-## Measure coincidences
+## DT5742 · Timing histogram and Gaussian fit
 
-Select CH1 and CH3 directly in Counter, choose AND, and set a 64 ns window. Start counting applies the thresholds for this measurement. Historical tests with synchronous inputs reached 10 MHz on the tested DT5751. [Setup and hardware results](docs/Manual-en.md#10-counter)
+![Timing · DEMO](docs/images/742-timing-en.png)
 
-![Example AND configuration on the simulated device](docs/images/and-en.png)
+For positive pulses select A = CH1, B = CH9, Both + and CFD 50%. If B arrives 70 ns later, look for a peak near +70 ns.
 
-## Analyze during and after a run
+## DT5751 · Acquisition and analysis
 
-| Live PSD/TTR | Light yield plugin |
-| --- | --- |
-| ![PSD](docs/images/psd-en.png) | ![Gaussian fits](docs/images/fits-en.png) |
-| Compare charge integrals and tail fractions as events arrive. Simulated input. | Review Gaussian fits across samples, then export a table or interactive report. Synthetic spectra shown. |
+![DT5751 · DEMO](docs/images/acquisition-en.png)
 
-[All releases](https://github.com/jack595/DT5751-Readout-GUI/releases) · [SHA-256](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v2.1.20/SHA256SUMS.txt) · [BIN-to-ROOT converter](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile)
+| PSD/TTR | Light yield |
+|---|---|
+|![PSD](docs/images/psd-en.png)|![Fits](docs/images/fits-en.png)|
+
+Screenshots use demo data. Legacy Windows 7 support is limited to DT5751 with an existing driver.
+
+[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/DT5751-Readout-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/DT5751-Readout-GUI/releases)
 
 © 2026 Xiaojie Luo and ChatGPT
