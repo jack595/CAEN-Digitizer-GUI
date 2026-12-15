@@ -4,7 +4,7 @@
 
 一个安装包，两种采集卡。启动时选择型号，实时查看波形、时间差和能谱。
 
-**[Windows 10/11 x64 · v3.0.0](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_v3.0.0.exe)** · [图文手册](docs/Manual-zh.md) · [PDF](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/Manual-zh.pdf) · [SHA-256](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/SHA256SUMS.txt)
+**[Windows 10/11 x64 · v3.0.0](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_v3.0.0.exe)** · [图文手册](docs/Manual-zh.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/Manual-zh.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/SHA256SUMS.txt)
 
 ![DT5742 · DEMO](docs/images/742-wave-zh.png)
 
@@ -33,6 +33,6 @@ CH1 和 CH9 接双正脉冲时，选 A = CH1、B = CH9，点击双正脉冲，�
 
 截图为模拟数据。Win7 仅提供旧版 DT5751，需预装驱动。
 
-[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/DT5751-Readout-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/DT5751-Readout-GUI/releases)
+[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases)
 
 © 2026 Xiaojie Luo and ChatGPT

@@ -4,7 +4,7 @@
 
 One installer for two digitizers. Select the board at launch and monitor traces, pulse timing and spectra.
 
-**[Windows 10/11 x64 · v3.0.0](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_v3.0.0.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-Readout-GUI/releases/download/v3.0.0/SHA256SUMS.txt)
+**[Windows 10/11 x64 · v3.0.0](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_v3.0.0.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/SHA256SUMS.txt)
 
 ![DT5742 · DEMO](docs/images/742-wave-en.png)
 
@@ -33,6 +33,6 @@ For positive pulses select A = CH1, B = CH9, Both + and CFD 50%. If B arrives 70
 
 Screenshots use demo data. Legacy Windows 7 support is limited to DT5751 with an existing driver.
 
-[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/DT5751-Readout-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/DT5751-Readout-GUI/releases)
+[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases)
 
 © 2026 Xiaojie Luo and ChatGPT
