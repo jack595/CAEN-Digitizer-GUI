@@ -1,12 +1,14 @@
-# CAEN Digitizer Readout 3.0.0
+# CAEN Digitizer Readout 3.0.1
 
-DT5751 + DT5742 · © 2026 Xiaojie Luo and ChatGPT
+DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
+
+**N6742 / N6742B 试验性支持**　启动时选择 **DT5742 / N6742**。若在 DT5751 页看到 N6742 的序列号和不支持提示，请返回机型选择页。关闭 WaveDump，选择 USB 0 并连接，核对型号和序列号。先选软件触发、1 GS/s、1024 点，开启两组及所需显示通道。开始监测后发送软件触发，确认计数和波形，再短时录制并回放。记录目录沿用 DT5742.json，model 字段为实际型号。N6742 实机读出、校正、自触发和定时仍待验证。
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.0](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.0.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.1](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/SHA256SUMS-Win7.txt)
 
-**Win7 兼容候选版，支持 DT5751 和 DT5742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
+**Win7 兼容候选版，支持 DT5751 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
 
 1. 请先在目标电脑用 WaveDump 确认相应板卡能正常读出，再关闭 WaveDump。Win7 请勿使用 Windows 10 的 USB 驱动包。
 2. 检查厂商 OpenGL 显卡驱动和 KB2533623 或包含相同 DLL 加载功能的后续更新。以管理员身份运行 Win7 专包。标准安装包含主程序、CAEN x64 DLL、VC++ 2010 x64 和中英文 PDF。Full 另含 DT5751 光产额插件，需要支持现代 JavaScript 的浏览器。
@@ -29,7 +31,7 @@ Windows 10/11 x64。以管理员身份运行安装包，已含 CAEN USB 1.2.3.20
 
 ![DT5742 wave](images/742-wave-zh.png)
 
-打开 DT5742 工作台，选择 USB 0，点击连接并核对型号。启用输入所在的组，CH0–7 属于组 0，CH8–15 属于组 1。初次测试选两组、1 GS/s、1024 点、软件触发。勾选要显示的通道，关闭保存数据，开始监测并点击软件触发，或启用 10 Hz 自动触发。看到基线和递增的事例数即表示有读出。
+打开 DT5742 / N6742 工作台，选择 USB 0，点击连接并核对型号。启用输入所在的组，CH0–7 属于组 0，CH8–15 属于组 1。初次测试选两组、1 GS/s、1024 点、软件触发。勾选要显示的通道，关闭保存数据，开始监测并点击软件触发，或启用 10 Hz 自动触发。看到基线和递增的事例数即表示有读出。
 
 采样率可选 5、2.5、1 GS/s 和设备支持的 750 MS/s。点数为 136、256、520 或 1024。窗口长度等于点数除以采样率。1024 点在 5 GS/s 对应 204.8 ns，在 1 GS/s 对应 1024 ns。右键框选、左键平移、双击复位。独立窗口用 F11 全屏。冻结仅暂停画面。
 

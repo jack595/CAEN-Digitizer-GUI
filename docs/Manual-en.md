@@ -1,12 +1,14 @@
-# CAEN Digitizer Readout 3.0.0
+# CAEN Digitizer Readout 3.0.1
 
-DT5751 + DT5742 · © 2026 Xiaojie Luo and ChatGPT
+DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
+
+**Experimental N6742 / N6742B support** · Choose **DT5742 / N6742** at startup. If the DT5751 page reports an unsupported N6742, return to model selection. Close WaveDump, connect USB 0 and check the model and serial number. Start with Software, 1 GS/s, 1024 samples and both groups. Select visible channels, start monitoring and send a trigger. Check counts and traces, then record and replay a short run. The DT5742.json filename stays unchanged. Its model field identifies the board. N6742 readout, corrections, self trigger and timing still need hardware validation.
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.0](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.0.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.1](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/SHA256SUMS-Win7.txt)
 
-**Win7 compatibility candidate for DT5751 and DT5742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
+**Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
 1. Verify readout on the target PC in WaveDump, then close it. Do not install the Windows 10 USB driver on Windows 7.
 2. Check for vendor OpenGL graphics drivers and KB2533623 or a superseding update supporting secure DLL loading. Run the Win7 installer as administrator. Standard includes the app, CAEN x64 DLLs, VC++ 2010 x64 and both PDFs. Full adds the optional DT5751 light-yield plugin requiring a modern JavaScript browser.
@@ -29,7 +31,7 @@ DT5742 instructions come first. The DT5751 section includes hardware coincidence
 
 ![DT5742 wave](images/742-wave-en.png)
 
-Open DT5742, connect USB 0 and verify the model. Group 0 covers CH0–7 and group 1 covers CH8–15. For a first check enable both groups, 1 GS/s, 1024 samples and Software. Select visible channels, turn recording off, start monitoring and send a software trigger or enable periodic requests at 10 Hz. A baseline and advancing event count confirm readout.
+Open DT5742 / N6742, connect USB 0 and verify the model. Group 0 covers CH0–7 and group 1 covers CH8–15. For a first check enable both groups, 1 GS/s, 1024 samples and Software. Select visible channels, turn recording off, start monitoring and send a software trigger or enable periodic requests at 10 Hz. A baseline and advancing event count confirm readout.
 
 Choose 5, 2.5 or 1 GS/s, or 750 MS/s where supported. The available lengths are 136, 256, 520 and 1024 samples. Divide length by rate for duration. At 1024 samples this gives 204.8 ns at 5 GS/s or 1024 ns at 1 GS/s. Right-drag to zoom, left-drag to pan and double-click to reset. Use F11 in the detached waveform window. Freeze holds only the display.
 
