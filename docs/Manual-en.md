@@ -2,6 +2,19 @@
 
 DT5751 + DT5742 · © 2026 Xiaojie Luo and ChatGPT
 
+## Windows 7 SP1 x64
+
+**[Windows 7 SP1 x64 · v3.0.0](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.0.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/SHA256SUMS-Win7.txt)
+
+**Win7 compatibility candidate for DT5751 and DT5742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
+
+1. Verify readout on the target PC in WaveDump, then close it. Do not install the Windows 10 USB driver on Windows 7.
+2. Check for vendor OpenGL graphics drivers and KB2533623 or a superseding update supporting secure DLL loading. Run the Win7 installer as administrator. Standard includes the app, CAEN x64 DLLs, VC++ 2010 x64 and both PDFs. Full adds the optional DT5751 light-yield plugin requiring a modern JavaScript browser.
+3. Start CAEN Digitizer Readout 3 Win7. Select the model and connect USB 0. Enable inputs or groups, select Software, start monitoring and send one trigger. Verify the event count and waveform. Record briefly, stop and replay. Check triggering, analysis and cycle recording before measurements.
+4. The installer self-check confirms DLL loading only. Check driver, model and competing applications if connection fails. Check graphics drivers for a blank display. Automatic USB driver installation in the PDFs applies only to Windows 10/11.
+
+## Windows 10/11 x64
+
 Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 light yield. Version 3 installs separately and copies earlier preferences at first launch.
 
 **Use WaveDump waveform recording firmware. CoMPASS DPP firmware is incompatible. Setup does not flash the board.**

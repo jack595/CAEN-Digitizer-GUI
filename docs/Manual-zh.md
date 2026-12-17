@@ -2,6 +2,19 @@
 
 DT5751 + DT5742 · © 2026 Xiaojie Luo and ChatGPT
 
+## Windows 7 SP1 x64
+
+**[Windows 7 SP1 x64 · v3.0.0](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.0.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.0/SHA256SUMS-Win7.txt)
+
+**Win7 兼容候选版，支持 DT5751 和 DT5742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
+
+1. 请先在目标电脑用 WaveDump 确认相应板卡能正常读出，再关闭 WaveDump。Win7 请勿使用 Windows 10 的 USB 驱动包。
+2. 检查厂商 OpenGL 显卡驱动和 KB2533623 或包含相同 DLL 加载功能的后续更新。以管理员身份运行 Win7 专包。标准安装包含主程序、CAEN x64 DLL、VC++ 2010 x64 和中英文 PDF。Full 另含 DT5751 光产额插件，需要支持现代 JavaScript 的浏览器。
+3. 启动 CAEN Digitizer Readout 3 Win7，选择型号并连接 USB 0。启用输入通道或组，选择软件触发，开始监测后发送一次触发。核对计数和波形后短时录制，停止并回放。正式测量前复核触发、分析和周期录制。
+4. 安装器成功自检仅说明运行库可加载。连接失败时先核对 USB 驱动、设备占用与型号。黑屏时请检查显卡驱动。随包 PDF 中的自动驱动安装说明仅适用于 Windows 10/11。
+
+## Windows 10/11 x64
+
 Windows 10/11 x64。以管理员身份运行安装包，已含 CAEN USB 1.2.3.20 和运行库。可先安装再连接板卡。Full 另含 DT5751 光产额插件。v3 独立安装，首次打开时复制旧设置。
 
 **使用 WaveDump 对应的波形记录固件。CoMPASS 的 DPP 固件不兼容。安装程序不会刷写板卡。**
