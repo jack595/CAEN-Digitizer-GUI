@@ -1,4 +1,4 @@
-# CAEN Digitizer Readout 3.0.1
+# CAEN Digitizer Readout 3.0.2
 
 DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
@@ -6,7 +6,7 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.1](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.2](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/SHA256SUMS-Win7.txt)
 
 **Win7 兼容候选版，支持 DT5751 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
 
@@ -46,6 +46,8 @@ Wave ADC 是校正后的波形基线。HW ADC 用于硬件自触发。相对阈�
 ## DT5742 · 自触发与软件符合
 
 ![DT5742 trigger](images/742-trigger-zh.png)
+
+在「触发设置 → 触发位置」取消自动后，按触发后比例或距窗口起点的时间调整。回读容差默认 ±5 个百分点。放宽容差只改变允许的偏差，实际位置以板卡回读为准。基线窗口保护始终有效。
 
 选择自触发、1 GS/s、1024 点，启用两组。硬件 OR 的触发源共用极性。CH1、CH9 双正脉冲测试可先仅勾 CH1 为触发源，两路均选正，检查阈值后校准。仅在幅度充足时试用 150 ADC。兼容设备也支持 750 MS/s 自触发。外触发选 TRG-IN，快触发选 TR0，可记录触发波形。
 
@@ -93,7 +95,9 @@ Wave ADC 是校正后的波形基线。HW ADC 用于硬件自触发。相对阈�
 
 ![DT5742 cycles](images/742-cycles-zh.png)
 
-选择可写父目录。打开保存数据并开始录制。DAT 和 TXT 按通道保存校正后的浮点 ADC，显示勾选独立于存储选择。TXT 每事例七行头，随后每行一个样点。样点序号从 0 起乘采样间隔即为 ns 时间。BIN.GZ 保留原始事例和校正表。仅分析模式需开启分析模块，不保存波形。
+**v3.0.2 · DT5742 / N6742**　选择 **DAT.GZ**，在「保存通道」中清空后勾选 CH1、CH9，或点击「复制显示通道」。每路保存一个无损压缩的 DAT 文件。回放、导出 TXT/CSV 无需解压。BIN.GZ 仍保存完整采集组。
+
+选择可写父目录。打开保存数据并开始录制。DAT、DAT.GZ 和 TXT 按通道保存校正后的浮点 ADC，显示勾选独立于存储选择。TXT 每事例七行头，随后每行一个样点。样点序号从 0 起乘采样间隔即为 ns 时间。BIN.GZ 保留原始事例和校正表。仅分析模式需开启分析模块，不保存波形。
 
 周期开关开启后设置时长、休眠与次数。默认每段 10 分钟、休眠 0，次数 0 表示直到停止。每段写完再进入下一段。转移时复制整个目录，包括 DT5742.json、event_index.csv 和校正文件。时间差结果见 timing_segments.csv 和批次 cycle_timing.csv。
 

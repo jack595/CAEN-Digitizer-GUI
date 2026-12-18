@@ -1,14 +1,16 @@
-# CAEN Digitizer Readout 3.0.1 · DT5751 & DT5742 / N6742
+# CAEN Digitizer Readout 3.0.2 · DT5751 & DT5742 / N6742
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 Choose the installer for your Windows version. Select the board at launch and monitor traces, pulse timing and spectra.
 
-**[Windows 10/11 x64 · v3.0.1](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/CAEN_Digitizer_Readout_Setup_v3.0.1.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/SHA256SUMS.txt)
+**[Windows 10/11 x64 · v3.0.2](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/CAEN_Digitizer_Readout_Setup_v3.0.2.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/SHA256SUMS.txt)
 
-**[Windows 7 SP1 x64 · v3.0.1](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.2](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
+
+**v3.0.2 · DT5742 / N6742** · Choose **DAT.GZ**, then **Save channels → Clear** and select CH1 and CH9, or click **Copy visible**. Each saved channel gets one losslessly compressed DAT file. Replay or export TXT/CSV directly. BIN.GZ retains complete acquisition groups.
 
 **Experimental N6742 / N6742B support** · Choose **DT5742 / N6742** at startup. If the DT5751 page reports an unsupported N6742, return to model selection. Close WaveDump, connect USB 0 and check the model and serial number. Start with Software, 1 GS/s, 1024 samples and both groups. Select visible channels, start monitoring and send a trigger. Check counts and traces, then record and replay a short run. The DT5742.json filename stays unchanged. Its model field identifies the board. N6742 readout, corrections, self trigger and timing still need hardware validation.
 

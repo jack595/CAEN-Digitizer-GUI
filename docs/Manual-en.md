@@ -1,4 +1,4 @@
-# CAEN Digitizer Readout 3.0.1
+# CAEN Digitizer Readout 3.0.2
 
 DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
@@ -6,7 +6,7 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.1](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.1/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.2](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
@@ -46,6 +46,8 @@ Wave ADC is the corrected trace baseline. HW ADC is the discriminator baseline. 
 ## DT5742 · Self trigger and software coincidence
 
 ![DT5742 trigger](images/742-trigger-en.png)
+
+In Trigger settings → Trigger position, turn off Auto to edit the post-trigger percentage or time from the start. Readback tolerance defaults to ±5 percentage points. It changes the accepted difference only. The board readback determines the position and baseline checks still apply.
 
 Choose Self trigger, 1 GS/s and 1024 samples with both groups enabled. Hardware OR sources share polarity. For positive CH1 and CH9 pulses start with CH1 alone as the source, set both positive and calibrate. Try 150 ADC only if both pulses comfortably exceed it. Compatible boards also support self triggering at 750 MS/s. Use TRG-IN for external triggers or TR0 for fast triggering with optional trigger traces.
 
@@ -93,7 +95,9 @@ Enable counting, choose channels and gates and start monitoring. OR uses selecte
 
 ![DT5742 cycles](images/742-cycles-en.png)
 
-Pick a writable parent folder, enable Record data and start recording. DAT and TXT save selected channels as calibrated floating-point ADC values independently of visibility. TXT uses seven header lines per event and one sample per line. Multiply the zero-based index by the sample interval in ns. BIN.GZ preserves raw events and calibration tables. Analysis only requires an enabled module and saves no waveforms.
+**v3.0.2 · DT5742 / N6742** · Choose **DAT.GZ**, then **Save channels → Clear** and select CH1 and CH9, or click **Copy visible**. Each saved channel gets one losslessly compressed DAT file. Replay or export TXT/CSV directly. BIN.GZ retains complete acquisition groups.
+
+Pick a writable parent folder, enable Record data and start recording. DAT, DAT.GZ and TXT save selected channels as calibrated floating-point ADC values independently of visibility. TXT uses seven header lines per event and one sample per line. Multiply the zero-based index by the sample interval in ns. BIN.GZ preserves raw events and calibration tables. Analysis only requires an enabled module and saves no waveforms.
 
 Set cycle duration, sleep and count. Defaults are ten minutes and zero sleep. Count zero runs until stopped. Each cycle closes before the next. Copy whole folders including DT5742.json, event_index.csv and calibration files. Review timing_segments.csv per run and cycle_timing.csv per batch.
 
