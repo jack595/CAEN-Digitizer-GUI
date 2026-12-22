@@ -1,4 +1,4 @@
-# CAEN Digitizer Readout 3.0.2
+# CAEN Digitizer Readout 3.0.3
 
 DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
@@ -6,7 +6,7 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.2](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
@@ -16,6 +16,8 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 4. The installer self-check confirms DLL loading only. Check driver, model and competing applications if connection fails. Check graphics drivers for a blank display. Automatic USB driver installation in the PDFs applies only to Windows 10/11.
 
 ## Windows 10/11 x64
+
+**[Download the Windows 10/11 x64 installer · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)**
 
 Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 light yield. Version 3 installs separately and copies earlier preferences at first launch.
 
@@ -95,7 +97,7 @@ Enable counting, choose channels and gates and start monitoring. OR uses selecte
 
 ![DT5742 cycles](images/742-cycles-en.png)
 
-**v3.0.2 · DT5742 / N6742** · Choose **DAT.GZ**, then **Save channels → Clear** and select CH1 and CH9, or click **Copy visible**. Each saved channel gets one losslessly compressed DAT file. Replay or export TXT/CSV directly. BIN.GZ retains complete acquisition groups.
+**DT5742 / N6742** · Choose **DAT.GZ**, then **Save channels → Clear** and select CH1 and CH9, or click **Copy visible**. Each saved channel gets one losslessly compressed DAT file. Replay or export TXT/CSV directly. BIN.GZ retains complete acquisition groups.
 
 Pick a writable parent folder, enable Record data and start recording. DAT, DAT.GZ and TXT save selected channels as calibrated floating-point ADC values independently of visibility. TXT uses seven header lines per event and one sample per line. Multiply the zero-based index by the sample interval in ns. BIN.GZ preserves raw events and calibration tables. Analysis only requires an enabled module and saves no waveforms.
 
@@ -143,18 +145,41 @@ Editing a target ADC value enables automatic baseline control for that channel. 
 
 Channel settings and board-wide trigger controls.
 
-## 4. Measure a coincidence
+## 4. Set up DT5751 hardware coincidence
 
-Hardware AND is enabled for the verified waveform firmware pair **ROC 4.16 / AMC 0.7**. The four-channel table supports one coincidence group with any two, three or four participants.
+This mode requires **ROC 4.16 / AMC 0.7** waveform firmware. The minimum counts distinct trigger inputs in one window. Multiple crossings on one channel contribute one channel.
 
-1. Feed two synchronous pulses of the same polarity into CH1 and CH2. In OR mode test CH1 alone, then CH2 alone. Both should trigger at the expected input rate and show a clean threshold crossing.
-2. Stop and select the **CH1 AND CH2** preset matching the input polarity, or choose **AND · all selected**. Enable Acquire and Trigger for each participant. To include CH0 or CH3, check them too. Leave any observation-only channels acquired with Trigger off.
-3. Set a **nominal 64 ns** coincidence window, verify the baseline and relative threshold on every participant, then Apply. The available nominal windows are 8–120 ns in 8 ns steps. Software, automatic software and external triggers are disabled in pure AND.
-4. Start monitor. Synchronous threshold crossings should give events. Delay one input beyond the window and compare the count rate over equal observation times; repeat the single-channel checks. Measure the separation of the **threshold crossings** on the waveform. Pulse shape, amplitude and hardware timing affect the observed boundary. A delayed periodic pulser tests coincidence rejection; it does not establish a random-coincidence rate.
+1. Test each channel in **OR**. Check the baseline, relative threshold and rate. Set the shared polarity. Stop acquisition, turn off the external trigger train and choose **Settings → Trigger & sampling → Coincidence**.
+2. Under **Channel inputs**, enable **Trigger** for each participant. This enables **Acquire** for that input. Other channels can be acquired with Trigger off. Plot visibility has no effect on triggering.
+3. Choose the **Coincidence level** and a nominal **Coincidence window** of 8–120 ns in 8 ns steps. Check the blue summary, click **Apply configuration**, then start monitoring or recording. Coincidence disables manual, automatic software and external triggers.
 
-![Trigger controls before switching from OR to AND. Select AND to enable the window selector.](images/trigger-en.png)
+![DT5751 two-of-three setup](images/trigger-en.png)
 
-Trigger controls before switching from OR to AND. Select AND to enable the window selector.
+Simulated setup with a 64 ns window. CH3 is acquired for observation only.
+
+| Trigger sources | Level | Accepted hits |
+| --- | --- | --- |
+| CH0, CH1, CH2 | At least 2 | Any pair or all three |
+| CH0 through CH3 | At least 3 | Any three or all four |
+| Any 2–4 channels | All | Every selected channel |
+
+### 4.1 Check the selection and saved records
+
+**All** follows the number of selected channels and preserves older AND profiles. A numeric minimum stays fixed as you add channels. If too few remain, select more sources or lower the minimum. To resume single-channel triggering, select OR and re-enable any software or external sources you need.
+
+**Live acquisition → Quick settings** also lets you edit the sources, minimum and window. On smaller displays open **Run options**. Starting with the last applied configuration uses the previous settings for that run.
+
+Test one input, each pair and all three inputs. To check rejection, delay one input well beyond the nominal window plus pulse width and leave fewer than two crossings in the window. Compare actual threshold crossings. Pulse shapes and the board clock affect the boundary. The new 2-of-3, 2-of-4 and 3-of-4 combinations have been checked in software and await live pulse tests.
+
+Each recording includes `capture.json`. A `coincidence_mask` of 7 selects CH0, CH1 and CH2. In this example `coincidence_participant_count` is 3 and `coincidence_level` is 2. The logic is `majority` for partial coincidence and `and` when every source is required. Waveform formats are unchanged.
+
+### 4.2 External trigger train (experimental)
+
+Select **OR** and enable **External trigger train** under **Trigger & sampling**. Match the TRG-IN level to the source. Sampling remains at 1 GS/s. For two records about 5 ms apart, set one extra pulse with 5,000 µs spacing. Start with a slow external source such as 1 Hz.
+
+The **10 ms preset** requests eleven 50 µs segments at 1,000 µs intervals. The first and last triggers span 10 ms with about 550 µs of total sampled time. Signals in the gaps are lost. Shorten the record or reduce the count if the board has insufficient buffers.
+
+USB latency and host scheduling affect the spacing. Keep `trigger_pairs.csv` and `capture.json` and match event counters and hardware time tags. Step 0 is the external trigger and is the only segment used by PSD and Occupancy. Expired slots may be skipped. Check measured delays, tolerance flags and missing segments before relying on these measurements.
 
 ## 5. Record, repeat and replay
 
@@ -230,17 +255,19 @@ For per-channel DAT, use the [WaveDump DAT converter](https://github.com/jack595
 
 ![Single-channel counter controls and results with a simulated 1 MHz input.](images/counter-en.png)
 
-### Compare OR and AND
+### Compare OR and coincidence rates
 
-Feed synchronous negative pulses to CH1 and CH3. With OR selected, measure each channel separately to check that both cross threshold. Select both channels and measure OR. Then select **AND**, set **64 ns**, and repeat for the same duration. AND accepts two to four channels on the verified ROC 4.16 / AMC 0.7 waveform firmware. Nominal windows run from 8 to 120 ns in 8 ns steps. OR merges overlapping requests into one common trigger, so synchronous inputs can give the same rate as a single channel.
+Verify each channel on its own in OR. Check the desired inputs and select **Coincidence**, the minimum and the window. Two inputs with **All** reproduce the original AND measurement. Choose **At least 2** of three or **At least 3** of four to allow one input to miss.
 
-![CH1 and CH3 selected in Counter with a 64 ns AND window, using a simulated device.](images/and-en.png)
+![Counter set to accept at least two of three inputs, simulated device](images/and-en.png)
+
+This example counts common triggers when at least two inputs cross threshold within 64 ns. Overlapping requests can merge. Compare OR, a numeric minimum and All over equal durations. The CSV includes the measured configuration's mask, participant count, minimum and window.
 
 ### Interpret the result
 
 The counting loop transfers short events, reads the hardware counter and timestamp, and saves no waveforms. The first header establishes the reference. Average rate is the trigger increment divided by hardware time between the first and last valid headers. Effective time may differ slightly from the requested duration. **Readout details** shows how many headers reached the PC. The trigger total can be much larger.
 
-A dash in the average-rate field means the software lacks a valid rate. For a single header, check the channels individually, the polarity and the AND window. A gap of **134.217728 ms** or more between accepted headers or host samples can make counter rollover ambiguous and invalidates the interval. Sparse inputs can reach this limit.
+A dash in the average-rate field means the software lacks a valid rate. For a single header, check the channels individually, the polarity and the coincidence window. A gap of **134.217728 ms** or more between accepted headers or host samples can make counter rollover ambiguous and invalidates the interval. Sparse inputs can reach this limit.
 
 ### Hardware measurements
 

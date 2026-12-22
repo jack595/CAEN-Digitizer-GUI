@@ -1,16 +1,24 @@
-# CAEN Digitizer Readout 3.0.2 · DT5751 & DT5742 / N6742
+# CAEN Digitizer Readout 3.0.3 · DT5751 & DT5742 / N6742
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 Choose the installer for your Windows version. Select the board at launch and monitor traces, pulse timing and spectra.
 
-**[Windows 10/11 x64 · v3.0.2](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/CAEN_Digitizer_Readout_Setup_v3.0.2.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/SHA256SUMS.txt)
+**[Windows 10/11 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS.txt)
 
-**[Windows 7 SP1 x64 · v3.0.2](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.2/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
-**v3.0.2 · DT5742 / N6742** · Choose **DAT.GZ**, then **Save channels → Clear** and select CH1 and CH9, or click **Copy visible**. Each saved channel gets one losslessly compressed DAT file. Replay or export TXT/CSV directly. BIN.GZ retains complete acquisition groups.
+## DT5751 · Choose how many channels must coincide
+
+In **Settings → Trigger & sampling**, select **Coincidence**, check the trigger sources and set the window. With CH0, CH1 and CH2 enabled, **At least 2** accepts any pair or all three. **At least 3** of four accepts any three or all four. **All** keeps the previous AND behavior.
+
+![DT5751 · At least two of three inputs in a nominal 64 ns window, simulated settings](docs/images/trigger-en.png)
+
+**Counter** offers the same minimum. A separate external trigger train mode records short segments with gaps. The new partial coincidences and trigger trains await live board validation. See [manual sections 4 and 10](docs/Manual-en.md).
+
+**DT5742 / N6742** · Choose **DAT.GZ**, then **Save channels → Clear** and select CH1 and CH9, or click **Copy visible**. Each saved channel gets one losslessly compressed DAT file. Replay or export TXT/CSV directly. BIN.GZ retains complete acquisition groups.
 
 **Experimental N6742 / N6742B support** · Choose **DT5742 / N6742** at startup. If the DT5751 page reports an unsupported N6742, return to model selection. Close WaveDump, connect USB 0 and check the model and serial number. Start with Software, 1 GS/s, 1024 samples and both groups. Select visible channels, start monitoring and send a trigger. Check counts and traces, then record and replay a short run. The DT5742.json filename stays unchanged. Its model field identifies the board. N6742 readout, corrections, self trigger and timing still need hardware validation.
 
@@ -23,7 +31,7 @@ Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes 
 | Model | Trigger and analysis |
 |---|---|
 |DT5742|16 channels + TR0, hardware OR, software AND, timing, matrix, averaging and observed rates|
-|DT5751|4 channels, hardware AND/OR, MHz counter and optional light yield|
+|DT5751|4 channels, hardware OR and selectable coincidence levels, MHz counter and optional light yield|
 
 ## DT5742 · Timing histogram and Gaussian fit
 
