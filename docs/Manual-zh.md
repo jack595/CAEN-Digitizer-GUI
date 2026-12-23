@@ -6,7 +6,7 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
 
 **Win7 兼容候选版，支持 DT5751 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
 
@@ -17,7 +17,7 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 10/11 x64
 
-**[下载 Windows 10/11 x64 安装包 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)**
+**[下载 Windows 10/11 x64 安装包 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)**
 
 Windows 10/11 x64。以管理员身份运行安装包，已含 CAEN USB 1.2.3.20 和运行库。可先安装再连接板卡。Full 另含 DT5751 光产额插件。v3 独立安装，首次打开时复制旧设置。
 

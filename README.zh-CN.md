@@ -1,8 +1,8 @@
-# CAEN Digitizer Readout · DT5751, DT5742 / N6742 & DT5730S
+# CAEN Digitizer GUI
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**DT5730S 预览版 · Windows 10/11 x64** · [下载安装包](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.4-preview.1/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.1.exe) · [免安装 ZIP、校验值与测试范围](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v3.0.4-preview.1) · [操作指南](docs/DT5730S.md)
+**DT5730S 预览版 · Windows 10/11 x64** · [下载安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.1/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.1.exe) · [免安装 ZIP、校验值与测试范围](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v3.0.4-preview.1) · [操作指南](docs/DT5730S.md)
 
 使用标准波形固件，启动时选择 DT5730S。支持八路 14 位、500 MS/s 采集、按通道保存、PSD/TTR 和计数。实机已验证软件触发与录制回放。真实脉冲符合、MHz 计数和长期稳定性待验证。
 
@@ -12,9 +12,9 @@
 
 按 Windows 版本下载安装包。启动时选择型号，实时查看波形、时间差和能谱。
 
-**[Windows 10/11 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)** · [图文手册](docs/Manual-zh.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/Manual-zh.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS.txt)
+**[Windows 10/11 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)** · [图文手册](docs/Manual-zh.md) · [PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/Manual-zh.pdf) · [SHA-256](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS.txt)
 
-**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
 
 **Win7 兼容候选版，支持 DT5751 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
 
@@ -57,6 +57,6 @@ CH1 和 CH9 接双正脉冲时，选 A = CH1、B = CH9，点击双正脉冲，�
 
 截图为模拟数据。
 
-[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases)
+[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/CAEN-Digitizer-GUI/releases)
 
 © 2026 Xiaojie Luo and ChatGPT

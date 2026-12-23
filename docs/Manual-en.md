@@ -6,7 +6,7 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
@@ -17,7 +17,7 @@ DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 10/11 x64
 
-**[Download the Windows 10/11 x64 installer · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)**
+**[Download the Windows 10/11 x64 installer · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)**
 
 Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 light yield. Version 3 installs separately and copies earlier preferences at first launch.
 

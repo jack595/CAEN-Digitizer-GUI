@@ -1,8 +1,8 @@
-# CAEN Digitizer Readout · DT5751, DT5742 / N6742 & DT5730S
+# CAEN Digitizer GUI
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**DT5730S preview · Windows 10/11 x64** · [Download installer](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.4-preview.1/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.1.exe) · [Portable ZIP, checksums and test scope](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v3.0.4-preview.1) · [Quick start](docs/DT5730S.md)
+**DT5730S preview · Windows 10/11 x64** · [Download installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.1/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.1.exe) · [Portable ZIP, checksums and test scope](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v3.0.4-preview.1) · [Quick start](docs/DT5730S.md)
 
 Use standard waveform firmware and choose DT5730S at startup. The eight-channel 14-bit, 500 MS/s workspace includes selective recording, PSD/TTR and counting. Software triggers and file replay passed bench tests. Physical coincidence, MHz counting and long runs await verification.
 
@@ -12,9 +12,9 @@ Use standard waveform firmware and choose DT5730S at startup. The eight-channel 
 
 Choose the installer for your Windows version. Select the board at launch and monitor traces, pulse timing and spectra.
 
-**[Windows 10/11 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/Manual-en.pdf) · [SHA-256](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS.txt)
+**[Windows 10/11 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)** · [Manual](docs/Manual-en.md) · [PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/Manual-en.pdf) · [SHA-256](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS.txt)
 
-**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
@@ -57,6 +57,6 @@ For positive pulses select A = CH1, B = CH9, Both + and CFD 50%. If B arrives 70
 
 Screenshots use demo data.
 
-[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases)
+[DT5751 BIN → ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile) · [Win7 DT5751 v2.1.20](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v2.1.20) · [Releases](https://github.com/jack595/CAEN-Digitizer-GUI/releases)
 
 © 2026 Xiaojie Luo and ChatGPT
