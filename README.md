@@ -1,6 +1,14 @@
-# CAEN Digitizer Readout 3.0.3 · DT5751 & DT5742 / N6742
+# CAEN Digitizer Readout · DT5751, DT5742 / N6742 & DT5730S
 
 [English](README.md) · [简体中文](README.zh-CN.md)
+
+**DT5730S preview · Windows 10/11 x64** · [Download installer](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.4-preview.1/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.1.exe) · [Portable ZIP, checksums and test scope](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v3.0.4-preview.1) · [Quick start](docs/DT5730S.md)
+
+Use standard waveform firmware and choose DT5730S at startup. The eight-channel 14-bit, 500 MS/s workspace includes selective recording, PSD/TTR and counting. Software triggers and file replay passed bench tests. Physical coincidence, MHz counting and long runs await verification.
+
+![DT5730S simulated traces](docs/images/dt5730s-preview.png)
+
+### Stable 3.0.3 · DT5751 and DT5742 / N6742
 
 Choose the installer for your Windows version. Select the board at launch and monitor traces, pulse timing and spectra.
 

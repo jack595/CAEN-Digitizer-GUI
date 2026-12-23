@@ -1,6 +1,14 @@
-# CAEN Digitizer Readout 3.0.3 · DT5751 & DT5742 / N6742
+# CAEN Digitizer Readout · DT5751, DT5742 / N6742 & DT5730S
 
 [English](README.md) · [简体中文](README.zh-CN.md)
+
+**DT5730S 预览版 · Windows 10/11 x64** · [下载安装包](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/download/v3.0.4-preview.1/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.1.exe) · [免安装 ZIP、校验值与测试范围](https://github.com/jack595/DT5751-DT5742-Readout-GUI/releases/tag/v3.0.4-preview.1) · [操作指南](docs/DT5730S.md)
+
+使用标准波形固件，启动时选择 DT5730S。支持八路 14 位、500 MS/s 采集、按通道保存、PSD/TTR 和计数。实机已验证软件触发与录制回放。真实脉冲符合、MHz 计数和长期稳定性待验证。
+
+![DT5730S 八路模拟波形](docs/images/dt5730s-preview.png)
+
+### 稳定版 3.0.3 · DT5751 和 DT5742 / N6742
 
 按 Windows 版本下载安装包。启动时选择型号，实时查看波形、时间差和能谱。
 
