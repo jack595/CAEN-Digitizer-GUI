@@ -2,15 +2,15 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-### DT5730S · v3.0.4-preview.2 · Windows 10/11 x64
+### DT5730S · v3.0.4-preview.3 · Windows 10/11 x64
 
-**[Download installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.2.exe)** · [Portable ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/CAEN_Digitizer_Readout_Portable_v3.0.4-preview.2.zip) · [Quick start and bench tests](docs/DT5730S.md#first-waveform) · [SHA-256](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/SHA256SUMS.txt)
+**[Download installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.3.exe)** · [Portable ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/CAEN_Digitizer_Readout_Portable_v3.0.4-preview.3.zip) · [Quick start and bench tests](docs/DT5730S.md#first-waveform) · [SHA-256](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/SHA256SUMS.txt)
 
 Choose **DT5730S** at startup with standard **WaveDump waveform firmware**. Monitor eight 14-bit inputs at 500 MS/s, record selected channels and follow PSD/TTR, occupancy and count rates. Setup includes the CAEN USB driver and VC++ runtimes.
 
-**Try a two-channel coincidence.** In **Settings → Load profile**, open the included [CH0 + CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/DT5730S_CH0_CH2_96ns.json). It selects two positive pulses, K = 2, a 96 ns window and a relative threshold of 1,500 ADC counts per channel. Check the range and thresholds for your signals before applying.
+**Try a two-channel coincidence.** In **Settings → Load profile**, open the included [CH0 + CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/DT5730S_CH0_CH2_96ns.json). It selects two positive pulses, K = 2, a 96 ns window and a relative threshold of 1,500 ADC counts per channel. Check the range and thresholds for your signals before applying.
 
-Preview 2 separates the baseline from a long pulse and reads queued events after Stop. With a 500 Hz source, all 2,508 recorded events in ten short runs had both crossings inside the window. MHz operation and long runs still need testing.
+**New ADC monitoring and recovery** · Check all eight temperatures and recalibrate after manual recovery. Short readout tests passed on x730S 4.29_0.5. Setup leaves firmware unchanged.
 
 ![DT5730S simulated traces](docs/images/dt5730s-preview.png)
 

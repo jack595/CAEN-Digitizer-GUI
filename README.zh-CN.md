@@ -2,15 +2,15 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-### DT5730S · v3.0.4-preview.2 · Windows 10/11 x64
+### DT5730S · v3.0.4-preview.3 · Windows 10/11 x64
 
-**[下载安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.2.exe)** · [便携版 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/CAEN_Digitizer_Readout_Portable_v3.0.4-preview.2.zip) · [中文指南与实测记录](docs/DT5730S.md#中文操作指南) · [SHA-256 校验值](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/SHA256SUMS.txt)
+**[下载安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.3.exe)** · [便携版 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/CAEN_Digitizer_Readout_Portable_v3.0.4-preview.3.zip) · [中文指南与实测记录](docs/DT5730S.md#中文操作指南) · [SHA-256 校验值](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/SHA256SUMS.txt)
 
 请使用 **WaveDump 标准波形固件**，启动时选择 **DT5730S**。支持八路 14 位、500 MS/s 采集、按通道保存、PSD/TTR、占有率和计数。首次安装建议使用含 CAEN USB 驱动和 VC++ 运行库的安装包。
 
-**快速体验双路符合**。在 **参数设置 → 加载配置** 中打开随附的 [CH0＋CH2 示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.2/DT5730S_CH0_CH2_96ns.json)。示例采用两路正脉冲，K = 2，符合窗 96 ns，每路相对阈值 1,500 ADC。应用前请按实际信号核对量程与阈值。
+**快速体验双路符合**。在 **参数设置 → 加载配置** 中打开随附的 [CH0＋CH2 示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/DT5730S_CH0_CH2_96ns.json)。示例采用两路正脉冲，K = 2，符合窗 96 ns，每路相对阈值 1,500 ADC。应用前请按实际信号核对量程与阈值。
 
-预览版 2 改进了长脉冲的基线识别，停止时会读完已缓存的事例。500 Hz 信号源实测中，10 轮共 2,508 条记录都在符合窗内检测到两路过阈。MHz 计数和长期稳定性仍待验证。
+**新增 ADC 温度监视与恢复**　查看八路温度，冷却后手动恢复并自动校准。已用 x730S 4.29_0.5 完成读出短测。安装包不更新板卡固件。
 
 ![DT5730S 八路模拟波形](docs/images/dt5730s-preview.png)
 
