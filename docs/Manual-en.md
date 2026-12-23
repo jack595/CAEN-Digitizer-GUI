@@ -1,33 +1,81 @@
-# CAEN Digitizer Readout 3.0.3
+# CAEN Digitizer Readout 4.0.0
 
-DT5751 + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
+DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 **Experimental N6742 / N6742B support** · Choose **DT5742 / N6742** at startup. If the DT5751 page reports an unsupported N6742, return to model selection. Close WaveDump, connect USB 0 and check the model and serial number. Start with Software, 1 GS/s, 1024 samples and both groups. Select visible channels, start monitoring and send a trigger. Check counts and traces, then record and replay a short run. The DT5742.json filename stays unchanged. Its model field identifies the board. N6742 readout, corrections, self trigger and timing still need hardware validation.
 
+Stop acquisition and close older copies before upgrading. After the runtime check succeeds, Setup removes recognized v2 and v3 installations, including previews. Keep a backup of your profiles. Recordings, settings and shared drivers are preserved.
+
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v4.0.0](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.0.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/SHA256SUMS-Win7.txt)
 
-**Win7 compatibility candidate for DT5751 and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
+**Win7 compatibility candidate for DT5751, DT5720B, DT5730S and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
 1. Verify readout on the target PC in WaveDump, then close it. Do not install the Windows 10 USB driver on Windows 7.
-2. Check for vendor OpenGL graphics drivers and KB2533623 or a superseding update supporting secure DLL loading. Run the Win7 installer as administrator. Standard includes the app, CAEN x64 DLLs, VC++ 2010 x64 and both PDFs. Full adds the optional DT5751 light-yield plugin requiring a modern JavaScript browser.
-3. Start CAEN Digitizer Readout 3 Win7. Select the model and connect USB 0. Enable inputs or groups, select Software, start monitoring and send one trigger. Verify the event count and waveform. Record briefly, stop and replay. Check triggering, analysis and cycle recording before measurements.
+2. Check for vendor OpenGL graphics drivers and KB2533623 or a superseding update supporting secure DLL loading. Run the Win7 installer as administrator. Standard includes the app, CAEN x64 DLLs, VC++ 2010 x64 and both PDFs. Full adds the optional DT5751 / DT5720B light-yield plugin requiring a modern JavaScript browser.
+3. Start CAEN Digitizer GUI. Select the model and connect USB 0. Enable inputs or groups, select Software, start monitoring and send one trigger. Verify the event count and waveform. Record briefly, stop and replay. Check triggering, analysis and cycle recording before measurements.
 4. The installer self-check confirms DLL loading only. Check driver, model and competing applications if connection fails. Check graphics drivers for a blank display. Automatic USB driver installation in the PDFs applies only to Windows 10/11.
 
 ## Windows 10/11 x64
 
-**[Download the Windows 10/11 x64 installer · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)**
+**[Download the Windows 10/11 x64 installer · v4.0.0](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_v4.0.0.exe)**
 
-Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 light yield. Version 3 installs separately and copies earlier preferences at first launch.
+Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 / DT5720B light yield.
 
 **Use WaveDump waveform recording firmware. CoMPASS DPP firmware is incompatible. Setup does not flash the board.**
 
 Power the board and connect directly over USB. Look for CAEN Desktop Waveform Digitizers Carrier in Device Manager. If absent check power, cable and the Windows setupapi.dev.log, then rerun setup. Close other readers including WaveDump. Select the model at startup, connect and verify the serial number.
 
-DT5742 instructions come first. The DT5751 section includes hardware coincidence, counting, light yield and ROOT conversion. Screenshots use demo data.
+The DT5751 section includes hardware coincidence, counting, light yield and ROOT conversion. Screenshots use demo data.
 
 [DT5742](https://caen.it/products/dt5742/) · [DT5751](https://caen.it/products/dt5751/)
+
+## DT5720B · First acquisition
+
+**Upgrade to v4.0.0** Stop acquisition and exit older copies. After the runtime self-check, Setup removes recognized older releases and previews. Your recordings, preferences and shared drivers remain. If cleanup is incomplete, close the previous version and retry or remove it through Programs and Features. Choose Full for the optional light yield plugin.
+
+**Connect** Select DT5720B and connect USB 0 with WaveDump waveform recording firmware. Verify the serial number. The four 12-bit channels sample every 4 ns at 250 MS/s. Start with 1024 samples, 50% post-trigger and software triggers only. Apply settings, start monitoring and trigger manually or automatically at 10 Hz.
+
+**Set thresholds** Stop acquisition. Set a target baseline such as 2048 ADC or enter a manual DAC code. Polarity is shared. For negative pulses, a relative threshold of 100 at a measured baseline of 2048 gives 1948 ADC. Start with zero for time over threshold. Each step adds 16 ns.
+
+**Coincidence and counting** Select CH0, CH1 and CH2, at least 2 and 64 ns to accept any pair. Verify waveforms before counting. Counter uses short event headers without saving traces. Register readback has been checked. Validate coincidence efficiency and rate limits using your signal source.
+
+**Long records and trigger trains** Standard mode supports up to 1048576 samples, about 4.194 ms. Reduce rate for longer records. USB throughput depends on channel count. For trigger trains enable external and software triggers only. A 50 µs record uses 12500 samples. Use actual intervals in trigger_pairs.csv. Online analysis uses the first event of each train.
+
+**Recording and analysis** Select a parent folder, enable recording and optionally set cycle duration, sleep and repetitions. Keep capture.json with events.x720.bin.gz or channel DAT/TXT files. Replay in the same workspace. For PSD, occupancy and light yield use gates in ns, preferably multiples of 4. Integrals use ADC·ns. Calibrate models separately. The DT5751 ROOT converter cannot read x720 records.
+
+## DT5730S · Read the waveform in mV
+
+![Live acquisition with simulated pulses](images/dt5730s-live-en.png)
+
+Simulated pulses at 2 Vpp. Short dashes show the baseline and long dashes show the trigger level.
+
+**First trace** Close other readers, choose DT5730S, connect USB 0 and check the serial number and ADC status. Use waveform recording firmware. In Settings choose Software Trigger, 1000 samples and 50% post-trigger. At 500 MS/s this covers 2 µs. Click Apply & calibrate. Keep recording off, enable automatic software triggers at 10 Hz and start monitoring.
+
+**Read the scale** Each channel uses its own range. Zero marks the bottom of the range. A 50% baseline gives about 1000 mV at 2 Vpp or 250 mV at 0.5 Vpp. Measure pulse height from the baseline. A connector DC measurement needs a separate reference.
+
+**Inspect** Drag a rectangle with the right button. Scroll to zoom time or hold Shift to zoom voltage. Double-click to reset. Freeze pauses the display while recording continues.
+
+**Record** Stop, select a parent folder, turn recording on and start recording. Keep the run metadata with the raw ADC data. For older replays, supply the original range if prompted.
+
+## DT5730S · Baseline and coincidence
+
+![Channel settings and hardware coincidence](images/dt5730s-settings-en.png)
+
+Simulated example with positive pulses. CH0 uses 100 mV and CH2 uses 80 mV.
+
+**Range** New settings use 2 Vpp and Target 50%. Older profiles retain their values. Select Reset to 2 Vpp · Target 50% to change the range and baseline targets. Use Device Range reads the range for each input.
+
+**Threshold** Choose the common pulse polarity. Enter a positive amplitude relative to the measured baseline. Apply & calibrate. Check the rounded trigger level. A rising 100 mV threshold at 1000 mV gives about 1100 mV.
+
+**Hardware Coincidence** Enable Self-Trigger for CH0 and CH2. Require 2 channels in 96 ns. For multiple required channels use one source per pair (0/1, 2/3, 4/5, 6/7). The supplied CH0/CH2 profile keeps existing baselines and uses about 183.1 mV on both channels. Adjust for your signals.
+
+**Self-Trigger + Software Filter** Use this for combinations including adjacent sources. Capture all crossings in one record. Compare hardware and accepted counts. Check for USB losses before interpreting rates.
+
+[DT5730S guide and ADC status](DT5730S.md) · [CH0 and CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/DT5730S_CH0_CH2_96ns.json)
+
+The new DT5730S voltage display and baseline calibration need live verification. DT5720B external pulse tests are pending.
 
 ## DT5742 · Your first waveform
 

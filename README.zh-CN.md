@@ -2,27 +2,44 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-### DT5730S · v3.0.4-preview.3 · Windows 10/11 x64
+**[下载 v4.0.0 · Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_v4.0.0.exe)**　·　[Win7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.0.exe)　·　[所有下载](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.0)　·　[SHA-256 校验](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/SHA256SUMS.txt)
 
-**[下载安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/CAEN_Digitizer_Readout_Setup_v3.0.4-preview.3.exe)** · [便携版 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/CAEN_Digitizer_Readout_Portable_v3.0.4-preview.3.zip) · [中文指南与实测记录](docs/DT5730S.md#中文操作指南) · [SHA-256 校验值](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/SHA256SUMS.txt)
+启动时选择 **DT5751、DT5720B、DT5730S 或 DT5742**，即可监视波形、录制数据和离线回放。N6742 / N6742B 目前为试验性支持。
 
-请使用 **WaveDump 标准波形固件**，启动时选择 **DT5730S**。支持八路 14 位、500 MS/s 采集、按通道保存、PSD/TTR、占有率和计数。首次安装建议使用含 CAEN USB 驱动和 VC++ 运行库的安装包。
+![DT5730S 实时采集，模拟波形与电压标线](docs/images/dt5730s-live-zh.png)
 
-**快速体验双路符合**。在 **参数设置 → 加载配置** 中打开随附的 [CH0＋CH2 示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.4-preview.3/DT5730S_CH0_CH2_96ns.json)。示例采用两路正脉冲，K = 2，符合窗 96 ns，每路相对阈值 1,500 ADC。应用前请按实际信号核对量程与阈值。
+[在线手册](docs/Manual-zh.md) · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/Manual-zh.pdf) · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/Manual-en.pdf) · [DT5730S 详细指南](docs/DT5730S.md#中文操作指南) · [DT5751 BIN 转 ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile)
 
-**新增 ADC 温度监视与恢复**　查看八路温度，冷却后手动恢复并自动校准。已用 x730S 4.29_0.5 完成读出短测。安装包不更新板卡固件。
+## 安装与连接
 
-![DT5730S 八路模拟波形](docs/images/dt5730s-preview.png)
+请使用 **WaveDump 标准波形记录固件**。CoMPASS 的 DPP 固件不兼容。安装程序不会刷写板卡固件。
 
-### 稳定版 3.0.3 · DT5751 和 DT5742 / N6742
+| 下载包 | 使用条件 |
+|---|---|
+| [Windows 10/11 x64 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_v4.0.0.exe) | 已含 CAEN USB 驱动及运行库。选择 Full 可安装 DT5751 / DT5720B 光产额插件。 |
+| [Windows 7 SP1 x64 兼容安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.0.exe) | 需要已有可用的 CAEN USB 驱动。Win7 真机安装和采集仍待验证。 |
+| [Windows 10/11 便携 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Portable_v4.0.0.zip) | 需要已有 USB 驱动及 VC++ 运行库。完整解压后运行 CAEN_Readout.exe。便携包不含可选插件。 |
 
-按 Windows 版本下载安装包。启动时选择型号，实时查看波形、时间差和能谱。
+升级前请停止采集、退出旧程序并备份配置。安装程序通过运行库自检后，会卸载能识别的 v2、v3 旧版和预览版，保留测量数据、设置及共享驱动。
 
-**[Windows 10/11 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_v3.0.3.exe)** · [图文手册](docs/Manual-zh.md) · [PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/Manual-zh.pdf) · [SHA-256](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS.txt)
+关闭 WaveDump，连接板卡电源和 USB。进入对应机型的工作台，连接 USB 0，核对序列号。先关闭保存数据，使用软件触发确认波形和事例数正常，再开始录制。
 
-**[Windows 7 SP1 x64 · v3.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v3.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v3.0.3/SHA256SUMS-Win7.txt)
+## DT5730S · 电压波形与八路参数
 
-**Win7 兼容候选版，支持 DT5751 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
+量程可选 **2 Vpp** 或 **0.5 Vpp**。纵轴零点是各路量程下限，50% 基线分别约为 **1000 mV** 和 **250 mV**。读脉冲高度时取峰值与实测基线之差。原始数据仍按 ADC 保存。
+
+![DT5730S 八路配置，自触发、相对阈值、目标基线和实测电平](docs/images/dt5730s-settings-zh.png)
+
+1. 新配置默认 2 Vpp、目标基线 50%。旧配置保留原值，需要切换时点 **恢复 2 Vpp · 目标基线 50%**，再点 **应用并校准**。
+2. 在需要参与触发的通道上勾选 **自触发**。相对阈值以 mV 为单位，填正数，触发方向由极性决定。
+3. 在 **参数设置 → 加载配置** 中打开 [CH0 和 CH2 符合示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/DT5730S_CH0_CH2_96ns.json)。示例用于两路正脉冲，符合窗 96 ns，两路阈值约为 183.1 mV。使用前请按信号调整。截图使用 100 和 80 mV 的模拟设置。
+4. 硬件多路符合时，0/1、2/3、4/5、6/7 每对最多选一个触发源。若要 CH0、CH1、CH2 三选二，选 **自触发后软件筛选**，分别核对硬件和筛选后计数。
+
+[ADC 状态与恢复](docs/DT5730S.md#adc-温度与恢复) · [早期实机测试](docs/DT5730S.md#pulse-tests)。新版电压显示及基线校准仍待实机复测。
+
+## DT5720B · 四路 250 MS/s
+
+首次建议设为 **1024 点、触发后占比 50%、自动软件触发 10 Hz**，每点 4 ns。采集、录制回放、周期、PSD/TTR、占有率和计数器沿用 DT5751 操作方式。[手册](docs/Manual-zh.md)也介绍了外触发序列和光产额插件。软件触发采集和回放已做实测，符合、计数性能及触发序列仍待外部信号验证。
 
 ## DT5751 · 可选最低符合路数
 
@@ -32,20 +49,13 @@
 
 **计数器** 也能直接设置最低符合路数。新版另提供外触发后的分段采样，段与段之间有采样空隙。新增符合组合及分段采样均待实机验证。详见[手册第 4、10 节](docs/Manual-zh.md)。
 
+## DT5742 / N6742 · 按通道压缩保存
+
 **DT5742 / N6742**　选择 **DAT.GZ**，在「保存通道」中清空后勾选 CH1、CH9，或点击「复制显示通道」。每路保存一个无损压缩的 DAT 文件。回放、导出 TXT/CSV 无需解压。BIN.GZ 仍保存完整采集组。
 
 **N6742 / N6742B 试验性支持**　启动时选择 **DT5742 / N6742**。若在 DT5751 页看到 N6742 的序列号和不支持提示，请返回机型选择页。关闭 WaveDump，选择 USB 0 并连接，核对型号和序列号。先选软件触发、1 GS/s、1024 点，开启两组及所需显示通道。开始监测后发送软件触发，确认计数和波形，再短时录制并回放。记录目录沿用 DT5742.json，model 字段为实际型号。N6742 实机读出、校正、自触发和定时仍待验证。
 
 ![DT5742 · DEMO](docs/images/742-wave-zh.png)
-
-Windows 10/11 x64。以管理员身份运行安装包，已含 CAEN USB 1.2.3.20 和运行库。可先安装再连接板卡。Full 另含 DT5751 光产额插件。v3 独立安装，首次打开时复制旧设置。
-
-**使用 WaveDump 对应的波形记录固件。CoMPASS 的 DPP 固件不兼容。安装程序不会刷写板卡。**
-
-| 型号 | 触发与分析 |
-|---|---|
-| DT5742 | 16 路 + TR0，硬件 OR、软件 AND、时间差、符合矩阵、平均波形、波形计数 |
-| DT5751 | 4 路，硬件 OR 与可选路数符合、MHz 计数、可选光产额插件 |
 
 ## DT5742 · 时间差直方图与高斯拟合
 
