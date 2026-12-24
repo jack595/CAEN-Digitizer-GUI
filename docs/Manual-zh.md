@@ -1,4 +1,4 @@
-# CAEN Digitizer Readout 4.0.0
+# CAEN Digitizer Readout 4.0.1
 
 DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
@@ -8,7 +8,7 @@ DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v4.0.0](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.0.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v4.0.1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/SHA256SUMS-Win7.txt)
 
 **Win7 兼容候选版，支持 DT5751、DT5720B、DT5730S 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
 
@@ -19,7 +19,7 @@ DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 10/11 x64
 
-**[下载 Windows 10/11 x64 安装包 · v4.0.0](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_v4.0.0.exe)**
+**[下载 Windows 10/11 x64 安装包 · v4.0.1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_v4.0.1.exe)**
 
 Windows 10/11 x64。以管理员身份运行安装包，已含 CAEN USB 1.2.3.20 和运行库。可先安装再连接板卡。Full 另含 DT5751 / DT5720B 光产额插件。
 
@@ -33,7 +33,7 @@ DT5751 独立章节含硬件符合、计数器、光产额与 ROOT 转换。所�
 
 ## DT5720B · 首次采集
 
-**升级至 v4.0.0** 先停止采集并退出旧版。安装完成并通过运行库自检后，安装器会清理已识别的旧版和预览版。保留数据、个人配置和共享驱动。若提示未清理，请关闭旧版后重试，或到“程序和功能”中卸载旧版。安装时选择 Full 可使用光产额插件。
+**升级至 v4.0.1** 先停止采集并退出旧版。安装完成并通过运行库自检后，安装器会清理已识别的旧版和预览版。保留数据、个人配置和共享驱动。若提示未清理，请关闭旧版后重试，或到“程序和功能”中卸载旧版。安装时选择 Full 可使用光产额插件。
 
 **连接** 选择 DT5720B，连接 USB 0。使用 WaveDump 标准波形固件。四路 12 位 ADC，250 MS/s，每点 4 ns。检查序列号。初次建议 1024 点、后触发 50%、仅软件触发。应用配置后开始监视，发送软件触发或启用 10 Hz 自动触发。
 
@@ -44,6 +44,18 @@ DT5751 独立章节含硬件符合、计数器、光产额与 ROOT 转换。所�
 **窗口与外触发序列** 标准模式上限 1048576 点，约 4.194 ms。长窗口请降低触发频率，实际吞吐取决于 USB 和通道数。外触发序列选外部加软件触发，禁用自触发。50 µs 对应 12500 点。保留全部波形，以 trigger_pairs.csv 的实际间隔为准。在线分析仅使用首段。
 
 **存储和分析** 设置父目录并打开保存数据。周期可设置录制时间、休眠和轮数。保留 capture.json 与 events.x720.bin.gz，或逐通道 DAT、TXT。在相同机型工作台回放。PSD/TTR、占有率与光产额分析均按 ns 设置窗口，建议边界取 4 ns 整数倍。积分单位 ADC·ns。不同机型需要独立标定。DT5751 专用 ROOT 转换程序不适用于 x720。
+
+## DT5720B · 触发方式与最短过阈时间
+
+![模拟设置，CH0、CH1、CH2 中至少两路在 64 ns 内过阈。](images/dt5720b-trigger-zh.png)
+
+在「设置 → 触发与采样 → 触发方式」中选择一种模式。软件触发可手动或自动执行。外部触发使用 TRG-IN，请选择匹配的 NIM 或 TTL 电平。外触发序列在外部触发后追加定时软件触发。旧组合配置保留至选择并应用新模式。
+
+通道自触发和多路符合触发使用左侧通道表。开启参与触发的通道，核对极性、相对阈值和基线。选择符合模式后再设最低符合路数和符合时间窗。
+
+最短过阈时间（TOT）按通道设置，要求信号连续过阈达到指定时长。直接输入 ns，0 表示不限，↑ / ↓ 每次调 16 ns。旧配置的 2 个步长会显示为 32 ns。计数器共用该值。
+
+DT5751 的最低符合路数在「触发逻辑」选择「符合」后出现。至少开启两路触发源，按需选择「至少 2 路」或「全部」，再点「应用配置」。
 
 ## DT5730S · 读懂电压波形
 
@@ -73,7 +85,7 @@ DT5751 独立章节含硬件符合、计数器、光产额与 ROOT 转换。所�
 
 **软件筛选** 若需要相邻两路参与多路符合，可选自触发加软件筛选。让各路过阈沿都落在同一条记录内。分别核对硬件与筛选后计数，检查 USB 读出损失。
 
-[DT5730S 指南及 ADC 状态](DT5730S.md#中文操作指南) · [CH0 和 CH2 配置示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/DT5730S_CH0_CH2_96ns.json)
+[DT5730S 指南及 ADC 状态](DT5730S.md#中文操作指南) · [CH0 和 CH2 配置示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/DT5730S_CH0_CH2_96ns.json)
 
 DT5730S 新版电压显示与基线校准待实机复测。DT5720B 外部信号测试待完成。
 

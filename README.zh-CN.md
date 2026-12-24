@@ -2,13 +2,13 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**[下载 v4.0.0 · Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_v4.0.0.exe)**　·　[Win7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.0.exe)　·　[所有下载](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.0)　·　[SHA-256 校验](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/SHA256SUMS.txt)
+**[下载 v4.0.1 · Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_v4.0.1.exe)**　·　[Win7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.1.exe)　·　[所有下载](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.1)　·　[SHA-256 校验](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/SHA256SUMS.txt)
 
 启动时选择 **DT5751、DT5720B、DT5730S 或 DT5742**，即可监视波形、录制数据和离线回放。N6742 / N6742B 目前为试验性支持。
 
 ![DT5730S 实时采集，模拟波形与电压标线](docs/images/dt5730s-live-zh.png)
 
-[在线手册](docs/Manual-zh.md) · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/Manual-zh.pdf) · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/Manual-en.pdf) · [DT5730S 详细指南](docs/DT5730S.md#中文操作指南) · [DT5751 BIN 转 ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile)
+[在线手册](docs/Manual-zh.md) · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/Manual-zh.pdf) · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/Manual-en.pdf) · [DT5730S 详细指南](docs/DT5730S.md#中文操作指南) · [DT5751 BIN 转 ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile)
 
 ## 安装与连接
 
@@ -16,9 +16,9 @@
 
 | 下载包 | 使用条件 |
 |---|---|
-| [Windows 10/11 x64 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_v4.0.0.exe) | 已含 CAEN USB 驱动及运行库。选择 Full 可安装 DT5751 / DT5720B 光产额插件。 |
-| [Windows 7 SP1 x64 兼容安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.0.exe) | 需要已有可用的 CAEN USB 驱动。Win7 真机安装和采集仍待验证。 |
-| [Windows 10/11 便携 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/CAEN_Digitizer_Readout_Portable_v4.0.0.zip) | 需要已有 USB 驱动及 VC++ 运行库。完整解压后运行 CAEN_Readout.exe。便携包不含可选插件。 |
+| [Windows 10/11 x64 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_v4.0.1.exe) | 已含 CAEN USB 驱动及运行库。选择 Full 可安装 DT5751 / DT5720B 光产额插件。 |
+| [Windows 7 SP1 x64 兼容安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.1.exe) | 需要已有可用的 CAEN USB 驱动。Win7 真机安装和采集仍待验证。 |
+| [Windows 10/11 便携 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Portable_v4.0.1.zip) | 需要已有 USB 驱动及 VC++ 运行库。完整解压后运行 CAEN_Readout.exe。便携包不含可选插件。 |
 
 升级前请停止采集、退出旧程序并备份配置。安装程序通过运行库自检后，会卸载能识别的 v2、v3 旧版和预览版，保留测量数据、设置及共享驱动。
 
@@ -32,7 +32,7 @@
 
 1. 新配置默认 2 Vpp、目标基线 50%。旧配置保留原值，需要切换时点 **恢复 2 Vpp · 目标基线 50%**，再点 **应用并校准**。
 2. 在需要参与触发的通道上勾选 **自触发**。相对阈值以 mV 为单位，填正数，触发方向由极性决定。
-3. 在 **参数设置 → 加载配置** 中打开 [CH0 和 CH2 符合示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.0/DT5730S_CH0_CH2_96ns.json)。示例用于两路正脉冲，符合窗 96 ns，两路阈值约为 183.1 mV。使用前请按信号调整。截图使用 100 和 80 mV 的模拟设置。
+3. 在 **参数设置 → 加载配置** 中打开 [CH0 和 CH2 符合示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/DT5730S_CH0_CH2_96ns.json)。示例用于两路正脉冲，符合窗 96 ns，两路阈值约为 183.1 mV。使用前请按信号调整。截图使用 100 和 80 mV 的模拟设置。
 4. 硬件多路符合时，0/1、2/3、4/5、6/7 每对最多选一个触发源。若要 CH0、CH1、CH2 三选二，选 **自触发后软件筛选**，分别核对硬件和筛选后计数。
 
 [ADC 状态与恢复](docs/DT5730S.md#adc-温度与恢复) · [早期实机测试](docs/DT5730S.md#pulse-tests)。新版电压显示及基线校准仍待实机复测。
@@ -40,6 +40,10 @@
 ## DT5720B · 四路 250 MS/s
 
 首次建议设为 **1024 点、触发后占比 50%、自动软件触发 10 Hz**，每点 4 ns。采集、录制回放、周期、PSD/TTR、占有率和计数器沿用 DT5751 操作方式。[手册](docs/Manual-zh.md)也介绍了外触发序列和光产额插件。软件触发采集和回放已做实测，符合、计数性能及触发序列仍待外部信号验证。
+
+**新版触发设置**　在「触发方式」中单选模式。左侧通道表直接填写最短过阈时间，单位 ns。0 表示不限，按 ↑ / ↓ 以 16 ns 调整。
+
+![DT5720B · 触发方式与最短过阈时间](docs/images/dt5720b-trigger-zh.png)
 
 ## DT5751 · 可选最低符合路数
 
