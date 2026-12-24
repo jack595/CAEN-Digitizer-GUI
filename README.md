@@ -4,6 +4,8 @@
 
 **[Download v4.0.2 for Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe)**　·　[Win7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe)　·　[All downloads](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2)　·　[SHA-256](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS.txt)
 
+> **[v5.0.0-preview.1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.1)** adds board detection, selectable drivers and 751 / 720 / 730 / 742 workspaces for desktop, NIM and VME boards. New hardware combinations are experimental. [Connection guide and screenshots](docs/Preview-v5-en.md)
+
 Acquire, inspect and replay waveforms from **DT5751, DT5720B, DT5730S and DT5742** in one Windows application. Choose the board at startup. N6742 / N6742B support is experimental.
 
 ![DT5730S live display with simulated waveforms and voltage markers](docs/images/dt5730s-live-en.png)

@@ -4,6 +4,8 @@
 
 **[下载 v4.0.2 · Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe)**　·　[Win7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe)　·　[所有下载](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2)　·　[SHA-256 校验](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS.txt)
 
+> **[v5.0.0-preview.1 预览版](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.1)** 新增板卡识别、按需安装驱动，以及 751 / 720 / 730 / 742 系列的桌面式、NIM 和 VME 工作台。新机型和连接方式仍待实机验证。[连接指南与界面截图](docs/Preview-v5-zh.md)
+
 启动时选择 **DT5751、DT5720B、DT5730S 或 DT5742**，即可监视波形、录制数据和离线回放。N6742 / N6742B 目前为试验性支持。
 
 ![DT5730S 实时采集，模拟波形与电压标线](docs/images/dt5730s-live-zh.png)
