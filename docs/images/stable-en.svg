@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="54" viewBox="0 0 218 54" role="img" aria-label="Download stable v4.0.2 for Windows 10/11 x64">
+  <title>Download stable v4.0.2 for Windows 10/11 x64</title>
+  <rect width="218" height="54" rx="9" fill="#10664f"/>
+  <g transform="translate(15 15)" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 1v14m-6-6 6 6 6-6M2 16v4q0 2 2 2h16q2 0 2-2v-4"/>
+  </g>
+  <path stroke="#96f4ce" opacity=".5" d="M53 11v32"/>
+  <g fill="white" font-family="Segoe UI,Arial,Microsoft YaHei,sans-serif">
+    <text x="68" y="23" font-size="16" font-weight="700">Stable  v4.0.2</text>
+    <text x="68" y="41" font-size="13" fill="#96f4ce">Windows 10/11 x64</text>
+  </g>
+</svg>

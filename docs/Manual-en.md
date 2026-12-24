@@ -1,10 +1,32 @@
 # CAEN Digitizer Readout 4.0.2
 
+[Home](../README.md)　·　[简体中文](Manual-zh.md)　·　[PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-en.pdf)　·　[v5 connection guide](Preview-v5-en.md)
+
+## Contents
+
+Select a board to jump to its controls. Use the v5 guide for the family launcher and VME connections.
+
+**Install**　[Windows 7 SP1 x64](#windows-7-sp1-x64) · [Windows 10/11 x64](#windows-1011-x64)
+
+**DT5720B**　[First acquisition](#dt5720b--first-acquisition) · [Trigger mode and time over threshold](#dt5720b--trigger-mode-and-time-over-threshold)
+
+**DT5730S**　[Read the waveform in mV](#dt5730s--read-the-waveform-in-mv) · [Baseline and coincidence](#dt5730s--baseline-and-coincidence)
+
+**DT5742 / N6742**　[N6742](#n6742--n6742b) · [Your first waveform](#dt5742--your-first-waveform) · [Baseline, thresholds and clipping](#dt5742--baseline-thresholds-and-clipping) · [Self trigger and software coincidence](#dt5742--self-trigger-and-software-coincidence) · [Timing histogram and Gaussian fit](#dt5742--timing-histogram-and-gaussian-fit) · [Coincidence matrix](#dt5742--coincidence-matrix) · [Occupancy](#dt5742--occupancy) · [Charge spectra and PSD/TTR](#dt5742--charge-spectra-and-psdttr) · [Mean traces](#dt5742--mean-traces) · [Waveform counter](#dt5742--waveform-counter) · [Files and cycles](#dt5742--files-and-cycles) · [Replay and diagnostics](#dt5742--replay-and-diagnostics)
+
+**DT5751**　[Install and connect](#dt5751--1-install-and-connect) · [Read your first waveform](#2-read-your-first-waveform) · [Set the baseline and trigger threshold](#3-set-the-baseline-and-trigger-threshold) · [Set up DT5751 hardware coincidence](#4-set-up-dt5751-hardware-coincidence) · [Record, repeat and replay](#5-record-repeat-and-replay) · [Analyze pulses with PSD/TTR](#6-analyze-pulses-with-psdttr) · [Monitor occupancy](#7-monitor-occupancy) · [Compare light yield offline](#8-compare-light-yield-offline) · [Convert recorded waveforms to ROOT](#9-convert-recorded-waveforms-to-root) · [Counter](#10-counter)
+
+[DT5730S diagnostics](DT5730S.md#adc-status-and-recovery) · [DT5751 conversion tools](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile)
+
+---
+
 DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
-**Experimental N6742 / N6742B support** · Choose **DT5742 / N6742** at startup. If the DT5751 page reports an unsupported N6742, return to model selection. Close WaveDump, connect USB 0 and check the model and serial number. Start with Software, 1 GS/s, 1024 samples and both groups. Select visible channels, start monitoring and send a trigger. Check counts and traces, then record and replay a short run. The DT5742.json filename stays unchanged. Its model field identifies the board. N6742 readout, corrections, self trigger and timing still need hardware validation.
-
 Stop acquisition and close older copies before upgrading. After the runtime check succeeds, Setup removes recognized v2 and v3 installations, including previews. Keep a backup of your profiles. Recordings, settings and shared drivers are preserved.
+
+### N6742 / N6742B
+
+**Experimental support** · Choose **DT5742 / N6742** at startup. If the DT5751 page reports an unsupported N6742, return to model selection. Close WaveDump, connect USB 0 and check the model and serial number. Start with Software, 1 GS/s, 1024 samples and both groups. Select visible channels, start monitoring and send a trigger. Check counts and traces, then record and replay a short run. The DT5742.json filename stays unchanged. Its model field identifies the board. N6742 readout, corrections, self trigger and timing still need hardware validation.
 
 ## Windows 7 SP1 x64
 
@@ -31,6 +53,8 @@ The DT5751 section includes hardware coincidence, counting, light yield and ROOT
 
 [DT5742](https://caen.it/products/dt5742/) · [DT5751](https://caen.it/products/dt5751/)
 
+↑ [Contents](#contents) · [Home](../README.md)
+
 ## DT5720B · First acquisition
 
 **Upgrade to v4.0.2** Stop acquisition and exit older copies. After the runtime self-check, Setup removes recognized older releases and previews. Your recordings, preferences and shared drivers remain. If cleanup is incomplete, close the previous version and retry or remove it through Programs and Features. Choose Full for the optional light yield plugin.
@@ -56,6 +80,8 @@ For Self-trigger or Coincidence, enable sources in the channel table. Check pola
 Time over threshold is the minimum continuous time past the threshold for each channel. Enter ns directly. Zero skips the duration filter. Use ↑ / ↓ for 16 ns steps. A legacy value of 2 displays as 32 ns. Counter shares these values.
 
 For DT5751, set Trigger logic to Coincidence to reveal Coincidence level. Enable at least two trigger sources, select the minimum or All and apply the configuration.
+
+↑ [Contents](#contents) · [Home](../README.md)
 
 ## DT5730S · Read the waveform in mV
 
@@ -88,6 +114,8 @@ Simulated example with positive pulses. CH0 uses 100 mV and CH2 uses 80 mV.
 [DT5730S guide and ADC status](DT5730S.md) · [CH0 and CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/DT5730S_CH0_CH2_96ns.json)
 
 The new DT5730S voltage display and baseline calibration need live verification. DT5720B external pulse tests are pending.
+
+↑ [Contents](#contents) · [Home](../README.md)
 
 ## DT5742 · Your first waveform
 
@@ -135,6 +163,8 @@ Corrected Δt = (tB − delayB) − (tA − delayA). Set B delay to 70 ns to cen
 
 Enable the matrix and check the analysis thresholds and coincidence window. Rows are references i and columns are measurements j. P(j∣i) divides coincidences by valid times on i, so reversing direction may change the denominator. The matrix uses one selected time per channel. Software AND considers multiple crossings. Click a cell while stopped to choose a Timing pair.
 
+↑ [Contents](#contents) · [Home](../README.md)
+
 ## DT5742 · Occupancy
 
 ![DT5742 occ](images/742-occ-en.png)
@@ -178,6 +208,8 @@ Set cycle duration, sleep and count. Defaults are ten minutes and zero sleep. Co
 After stopping, open a complete run folder to browse or repeat analysis. Discarded waveforms cannot be restored. Header time tags may repeat. Check both group tags. A recording.inprogress marker indicates a potentially incomplete recording.
 
 If no events arrive, try Software first and check groups and sources. For an empty histogram check A/B validity, polarity, gates, thresholds, filters and overflow. For a full queue lower the rate or save fewer channels. Replay of 1,352 CH1/CH9 events gave a mean near 70.31 ns. Verify short records, fast triggers and sustained throughput on the target system.
+
+↑ [Contents](#contents) · [Home](../README.md)
 
 ## DT5751 · 1. Install and connect
 
@@ -249,6 +281,8 @@ The **10 ms preset** requests eleven 50 µs segments at 1,000 µs intervals. The
 
 USB latency and host scheduling affect the spacing. Keep `trigger_pairs.csv` and `capture.json` and match event counters and hardware time tags. Step 0 is the external trigger and is the only segment used by PSD and Occupancy. Expired slots may be skipped. Check measured delays, tolerance flags and missing segments before relying on these measurements.
 
+↑ [Contents](#contents) · [Home](../README.md)
+
 ## 5. Record, repeat and replay
 
 Select a writable Parent folder and turn **Record data** on. Choose **Compressed BIN** for compact raw events, **WaveDump DAT** for per-channel binary waveforms with headers, or **WaveDump TXT** for readable output. Start recording and stop normally to finalize the timestamped run and its capture manifest.
@@ -286,6 +320,8 @@ Inspect both the raw and unit-area mean waveforms aligned by constant-fraction t
 ![Two synthetic spectra fitted by the plugin.](images/fits-en.png)
 
 Two synthetic spectra fitted by the plugin.
+
+↑ [Contents](#contents) · [Home](../README.md)
 
 ## 9. Convert recorded waveforms to ROOT
 
@@ -344,3 +380,5 @@ These external pulser results were obtained with v2.1.19. At nominal 1 MHz with 
 For synchronous negative inputs on CH1 and CH3, both baselines were near 570 ADC. Relative thresholds of 124 and 123 ADC gave hardware thresholds near 446–447 ADC. CH1 alone, CH3 alone, OR and 64 ns AND each measured about 10.000044 MHz over 10 s. Inhibiting either channel suppressed continuing AND triggers after the initial reference header. OR retained about 10 MHz from the other channel. These tests cover synchronous inputs and threshold inhibition up to the highest tested input of 10 MHz.
 
 Version 2.1.20 passed 110 automated tests, including short-read recovery on a 1029-sample calibration event and per-channel offset control. Field verification of the revised baseline procedure and installation and USB readout on a target Win7 PC remain pending.
+
+↑ [Contents](#contents) · [Home](../README.md)
