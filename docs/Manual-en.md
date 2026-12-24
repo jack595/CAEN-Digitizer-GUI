@@ -1,4 +1,4 @@
-# CAEN Digitizer Readout 4.0.1
+# CAEN Digitizer Readout 4.0.2
 
 DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
@@ -8,7 +8,7 @@ Stop acquisition and close older copies before upgrading. After the runtime chec
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v4.0.1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751, DT5720B, DT5730S and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
@@ -19,7 +19,7 @@ Stop acquisition and close older copies before upgrading. After the runtime chec
 
 ## Windows 10/11 x64
 
-**[Download the Windows 10/11 x64 installer · v4.0.1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_v4.0.1.exe)**
+**[Download the Windows 10/11 x64 installer · v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe)**
 
 Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 / DT5720B light yield.
 
@@ -33,7 +33,7 @@ The DT5751 section includes hardware coincidence, counting, light yield and ROOT
 
 ## DT5720B · First acquisition
 
-**Upgrade to v4.0.1** Stop acquisition and exit older copies. After the runtime self-check, Setup removes recognized older releases and previews. Your recordings, preferences and shared drivers remain. If cleanup is incomplete, close the previous version and retry or remove it through Programs and Features. Choose Full for the optional light yield plugin.
+**Upgrade to v4.0.2** Stop acquisition and exit older copies. After the runtime self-check, Setup removes recognized older releases and previews. Your recordings, preferences and shared drivers remain. If cleanup is incomplete, close the previous version and retry or remove it through Programs and Features. Choose Full for the optional light yield plugin.
 
 **Connect** Select DT5720B and connect USB 0 with WaveDump waveform recording firmware. Verify the serial number. The four 12-bit channels sample every 4 ns at 250 MS/s. Start with 1024 samples, 50% post-trigger and software triggers only. Apply settings, start monitoring and trigger manually or automatically at 10 Hz.
 
@@ -85,13 +85,15 @@ Simulated example with positive pulses. CH0 uses 100 mV and CH2 uses 80 mV.
 
 **Self-Trigger + Software Filter** Use this for combinations including adjacent sources. Capture all crossings in one record. Compare hardware and accepted counts. Check for USB losses before interpreting rates.
 
-[DT5730S guide and ADC status](DT5730S.md) · [CH0 and CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/DT5730S_CH0_CH2_96ns.json)
+[DT5730S guide and ADC status](DT5730S.md) · [CH0 and CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/DT5730S_CH0_CH2_96ns.json)
 
 The new DT5730S voltage display and baseline calibration need live verification. DT5720B external pulse tests are pending.
 
 ## DT5742 · Your first waveform
 
 ![DT5742 wave](images/742-wave-en.png)
+
+On Live acquisition, use Device to connect and Acquisition controls to start. In a small window, open Run options for Quick settings and Recording. Waveform checkboxes control visibility. Select saved channels separately under Recording.
 
 Open DT5742 / N6742, connect USB 0 and verify the model. Group 0 covers CH0–7 and group 1 covers CH8–15. For a first check enable both groups, 1 GS/s, 1024 samples and Software. Select visible channels, turn recording off, start monitoring and send a software trigger or enable periodic requests at 10 Hz. A baseline and advancing event count confirm readout.
 
@@ -101,13 +103,15 @@ Choose 5, 2.5 or 1 GS/s, or 750 MS/s where supported. The available lengths are 
 
 ![DT5742 offset](images/742-offset-en.png)
 
-Stop acquisition and set each polarity. In Baseline & Offset choose Keep, Target ADC or manual DAC. Start near 1024 ADC for positive pulses or 3072 for negative pulses. Apply and calibrate. Measure only preserves offsets. Reapply targets after reconnecting.
+Stop acquisition and set each polarity. In Baseline & Offset choose Keep current, Target ADC or Manual DAC in the Channel baselines table. Start near 1024 ADC for positive pulses or 3072 for negative pulses. Use Apply and calibrate in the Calibration panel. Measure only preserves offsets. Reapply targets after reconnecting.
 
 Wave ADC is the corrected trace baseline. HW ADC is the discriminator baseline. Enter a positive threshold above noise and below pulse height. Add it to the baseline for positive pulses or subtract it for negative pulses. Raw samples at 0 or 4095 flag the event once per channel. Stop and lower the baseline for upper clipping or raise it for lower clipping.
 
 ## DT5742 · Self trigger and software coincidence
 
 ![DT5742 trigger](images/742-trigger-en.png)
+
+Check the current mode and sources in the blue Trigger presets panel. Adjust Trigger position in purple and the Software AND window in amber. In the green Channel triggers table, Self-trigger selects hardware sources and Software AND selects channels checked after acquisition. The group buttons only change which rows you see.
 
 In Trigger settings → Trigger position, turn off Auto to edit the post-trigger percentage or time from the start. Readback tolerance defaults to ±5 percentage points. It changes the accepted difference only. The board readback determines the position and baseline checks still apply.
 
@@ -118,6 +122,8 @@ Enable Software AND and choose 2–16 members. At least one crossing from each m
 ## DT5742 · Timing histogram and Gaussian fit
 
 ![DT5742 timing](images/742-timing-en.png)
+
+Choose reference A and test B in Channel pair. Use Timing method to set polarities, thresholds and delays. Use Results to change the view or inspect earlier segments.
 
 Enable Timing. Choose blue A = CH1 and orange B = CH9. Select Both +, 20 ADC on each, zero delays and CFD 50%. Check that the first 20 ns contain a flat baseline. Start monitoring. A B pulse arriving 70 ns later peaks near +70 ns. Swap A/B to reverse the sign.
 
@@ -138,6 +144,8 @@ Set the absolute baseline and signal gates, polarity and relative threshold. Sig
 ## DT5742 · Charge spectra and PSD/TTR
 
 ![DT5742 psd](images/742-psd-en.png)
+
+Enable Analysis and select a channel. Enter start and end times in Integration windows. Gaussian fit has separate Total and Tail ranges. Set both endpoints to zero for automatic selection. Stop acquisition to export CSV from Results.
 
 Enable analysis and select a channel. Baseline and search windows start from the waveform origin. Total and Tail gates are relative to the peak in ns. Keep Tail inside Total. The integral is the polarity-corrected baseline-subtracted ADC sum times sample spacing. TTR = Tail / Total requires positive Total. Inspect the 2D distribution. Shorten gates or adjust trigger placement if the integral extends beyond the record.
 

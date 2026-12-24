@@ -2,13 +2,13 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-**[下载 v4.0.1 · Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_v4.0.1.exe)**　·　[Win7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.1.exe)　·　[所有下载](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.1)　·　[SHA-256 校验](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/SHA256SUMS.txt)
+**[下载 v4.0.2 · Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe)**　·　[Win7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe)　·　[所有下载](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2)　·　[SHA-256 校验](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS.txt)
 
 启动时选择 **DT5751、DT5720B、DT5730S 或 DT5742**，即可监视波形、录制数据和离线回放。N6742 / N6742B 目前为试验性支持。
 
 ![DT5730S 实时采集，模拟波形与电压标线](docs/images/dt5730s-live-zh.png)
 
-[在线手册](docs/Manual-zh.md) · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/Manual-zh.pdf) · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/Manual-en.pdf) · [DT5730S 详细指南](docs/DT5730S.md#中文操作指南) · [DT5751 BIN 转 ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile)
+[在线手册](docs/Manual-zh.md) · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-zh.pdf) · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-en.pdf) · [DT5730S 详细指南](docs/DT5730S.md#中文操作指南) · [DT5751 BIN 转 ROOT](https://github.com/jack595/CAEN_DT5751_ReadoutIntoROOTFile)
 
 ## 安装与连接
 
@@ -16,9 +16,9 @@
 
 | 下载包 | 使用条件 |
 |---|---|
-| [Windows 10/11 x64 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_v4.0.1.exe) | 已含 CAEN USB 驱动及运行库。选择 Full 可安装 DT5751 / DT5720B 光产额插件。 |
-| [Windows 7 SP1 x64 兼容安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.1.exe) | 需要已有可用的 CAEN USB 驱动。Win7 真机安装和采集仍待验证。 |
-| [Windows 10/11 便携 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Portable_v4.0.1.zip) | 需要已有 USB 驱动及 VC++ 运行库。完整解压后运行 CAEN_Readout.exe。便携包不含可选插件。 |
+| [Windows 10/11 x64 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe) | 已含 CAEN USB 驱动及运行库。选择 Full 可安装 DT5751 / DT5720B 光产额插件。 |
+| [Windows 7 SP1 x64 兼容安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe) | 需要已有可用的 CAEN USB 驱动。Win7 真机安装和采集仍待验证。 |
+| [Windows 10/11 便携 ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Portable_v4.0.2.zip) | 需要已有 USB 驱动及 VC++ 运行库。完整解压后运行 CAEN_Readout.exe。便携包不含可选插件。 |
 
 升级前请停止采集、退出旧程序并备份配置。安装程序通过运行库自检后，会卸载能识别的 v2、v3 旧版和预览版，保留测量数据、设置及共享驱动。
 
@@ -32,7 +32,7 @@
 
 1. 新配置默认 2 Vpp、目标基线 50%。旧配置保留原值，需要切换时点 **恢复 2 Vpp · 目标基线 50%**，再点 **应用并校准**。
 2. 在需要参与触发的通道上勾选 **自触发**。相对阈值以 mV 为单位，填正数，触发方向由极性决定。
-3. 在 **参数设置 → 加载配置** 中打开 [CH0 和 CH2 符合示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/DT5730S_CH0_CH2_96ns.json)。示例用于两路正脉冲，符合窗 96 ns，两路阈值约为 183.1 mV。使用前请按信号调整。截图使用 100 和 80 mV 的模拟设置。
+3. 在 **参数设置 → 加载配置** 中打开 [CH0 和 CH2 符合示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/DT5730S_CH0_CH2_96ns.json)。示例用于两路正脉冲，符合窗 96 ns，两路阈值约为 183.1 mV。使用前请按信号调整。截图使用 100 和 80 mV 的模拟设置。
 4. 硬件多路符合时，0/1、2/3、4/5、6/7 每对最多选一个触发源。若要 CH0、CH1、CH2 三选二，选 **自触发后软件筛选**，分别核对硬件和筛选后计数。
 
 [ADC 状态与恢复](docs/DT5730S.md#adc-温度与恢复) · [早期实机测试](docs/DT5730S.md#pulse-tests)。新版电压显示及基线校准仍待实机复测。
@@ -52,6 +52,12 @@
 ![DT5751 三选二，标称符合窗 64 ns，模拟配置](docs/images/trigger-zh.png)
 
 **计数器** 也能直接设置最低符合路数。新版另提供外触发后的分段采样，段与段之间有采样空隙。新增符合组合及分段采样均待实机验证。详见[手册第 4、10 节](docs/Manual-zh.md)。
+
+## DT5742 · 触发设置分区
+
+在蓝色「触发预设」核对当前模式和通道，在紫色「触发位置」调整采样窗口，在黄色「软件符合 AND」设置符合窗。绿色通道表把**硬件自触发**和**软件符合**分成两列，便于检查哪些通道触发采集、哪些通道参与采集后的筛选。
+
+![DT5742 · 触发设置分区 · DEMO](docs/images/742-trigger-zh.png)
 
 ## DT5742 / N6742 · 按通道压缩保存
 

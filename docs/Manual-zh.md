@@ -1,4 +1,4 @@
-# CAEN Digitizer Readout 4.0.1
+# CAEN Digitizer Readout 4.0.2
 
 DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
@@ -8,7 +8,7 @@ DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v4.0.1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.1.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS-Win7.txt)
 
 **Win7 兼容候选版，支持 DT5751、DT5720B、DT5730S 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
 
@@ -19,7 +19,7 @@ DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 10/11 x64
 
-**[下载 Windows 10/11 x64 安装包 · v4.0.1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/CAEN_Digitizer_Readout_Setup_v4.0.1.exe)**
+**[下载 Windows 10/11 x64 安装包 · v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe)**
 
 Windows 10/11 x64。以管理员身份运行安装包，已含 CAEN USB 1.2.3.20 和运行库。可先安装再连接板卡。Full 另含 DT5751 / DT5720B 光产额插件。
 
@@ -33,7 +33,7 @@ DT5751 独立章节含硬件符合、计数器、光产额与 ROOT 转换。所�
 
 ## DT5720B · 首次采集
 
-**升级至 v4.0.1** 先停止采集并退出旧版。安装完成并通过运行库自检后，安装器会清理已识别的旧版和预览版。保留数据、个人配置和共享驱动。若提示未清理，请关闭旧版后重试，或到“程序和功能”中卸载旧版。安装时选择 Full 可使用光产额插件。
+**升级至 v4.0.2** 先停止采集并退出旧版。安装完成并通过运行库自检后，安装器会清理已识别的旧版和预览版。保留数据、个人配置和共享驱动。若提示未清理，请关闭旧版后重试，或到“程序和功能”中卸载旧版。安装时选择 Full 可使用光产额插件。
 
 **连接** 选择 DT5720B，连接 USB 0。使用 WaveDump 标准波形固件。四路 12 位 ADC，250 MS/s，每点 4 ns。检查序列号。初次建议 1024 点、后触发 50%、仅软件触发。应用配置后开始监视，发送软件触发或启用 10 Hz 自动触发。
 
@@ -85,13 +85,15 @@ DT5751 的最低符合路数在「触发逻辑」选择「符合」后出现。�
 
 **软件筛选** 若需要相邻两路参与多路符合，可选自触发加软件筛选。让各路过阈沿都落在同一条记录内。分别核对硬件与筛选后计数，检查 USB 读出损失。
 
-[DT5730S 指南及 ADC 状态](DT5730S.md#中文操作指南) · [CH0 和 CH2 配置示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.1/DT5730S_CH0_CH2_96ns.json)
+[DT5730S 指南及 ADC 状态](DT5730S.md#中文操作指南) · [CH0 和 CH2 配置示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/DT5730S_CH0_CH2_96ns.json)
 
 DT5730S 新版电压显示与基线校准待实机复测。DT5720B 外部信号测试待完成。
 
 ## DT5742 · 第一条波形与采样窗口
 
 ![DT5742 wave](images/742-wave-zh.png)
+
+实时采集页将设备、采集控制、常用设置和数据存储分开显示。小窗口可从「采集选项」进入常用设置和数据存储。波形区勾选的是显示通道，保存通道请在「数据存储」中单独选择。
 
 打开 DT5742 / N6742 工作台，选择 USB 0，点击连接并核对型号。启用输入所在的组，CH0–7 属于组 0，CH8–15 属于组 1。初次测试选两组、1 GS/s、1024 点、软件触发。勾选要显示的通道，关闭保存数据，开始监测并点击软件触发，或启用 10 Hz 自动触发。看到基线和递增的事例数即表示有读出。
 
@@ -101,13 +103,15 @@ DT5730S 新版电压显示与基线校准待实机复测。DT5720B 外部信号�
 
 ![DT5742 offset](images/742-offset-zh.png)
 
-停止采集，选择各路极性。在基线与偏置页选择保持、目标 ADC 或手动 DAC。正脉冲可从 1024 ADC 开始，负脉冲从 3072 ADC 开始。点击应用并校准。只测量保留原偏置。重新连接后再应用目标。
+停止采集，选择各路极性。在「基线与偏置」的绿色通道表中选择「保持当前」「目标 ADC」或「手动 DAC」。正脉冲可从 1024 ADC 开始，负脉冲从 3072 ADC 开始。在「基线校准」中点击「应用并校准」。点击「测量基线」会保留原偏置。重新连接后再应用目标。
 
-Wave ADC 是校正后的波形基线。HW ADC 用于硬件自触发。相对阈值填写正数，正脉冲加到基线，负脉冲从基线减去。避开噪声并低于脉冲幅度。出现原始 ADC 0 或 4095 时该事例记一次削顶。上端削顶时停止并降低目标基线，下端削顶时提高。
+「波形 ADC」是校正后的波形基线。「硬件 ADC」用于硬件自触发。相对阈值填写正数，正脉冲加到基线，负脉冲从基线减去。避开噪声并低于脉冲幅度。出现原始 ADC 0 或 4095 时该事例记一次削顶。上端削顶时停止并降低目标基线，下端削顶时提高。
 
 ## DT5742 · 自触发与软件符合
 
 ![DT5742 trigger](images/742-trigger-zh.png)
+
+先看蓝色「触发预设」中的当前模式和通道摘要，再用紫色框调整触发位置。黄色框设置软件符合窗。绿色「通道触发」表中，硬件自触发决定何时采集，软件符合决定采集后检查哪些通道。切换 CH0–7、CH8–15 或全部 16 路只改变表格显示。
 
 在「触发设置 → 触发位置」取消自动后，按触发后比例或距窗口起点的时间调整。回读容差默认 ±5 个百分点。放宽容差只改变允许的偏差，实际位置以板卡回读为准。基线窗口保护始终有效。
 
@@ -118,6 +122,8 @@ Wave ADC 是校正后的波形基线。HW ADC 用于硬件自触发。相对阈�
 ## DT5742 · 时间差直方图与高斯拟合
 
 ![DT5742 timing](images/742-timing-zh.png)
+
+在「通道对」中选择参考 A 与测量 B，在「定时方法」中设置两路极性、阈值和延迟。绿色「统计结果」可切换图表和历史统计段。
 
 启用时间分析。蓝色 A 选 CH1，橙色 B 选 CH9。点双正脉冲，阈值各 20 ADC，延迟均为 0，选 CFD 50%。确认前 20 ns 为平坦基线。开始监测，B 晚到 70 ns 时峰在 +70 ns。交换 A/B 后符号反转。
 
@@ -138,6 +144,8 @@ Wave ADC 是校正后的波形基线。HW ADC 用于硬件自触发。相对阈�
 ## DT5742 · 积分谱与 PSD/TTR
 
 ![DT5742 psd](images/742-psd-zh.png)
+
+在「分析设置」中启用并选择通道，在「积分窗口」中成对输入起止时间。「高斯拟合」分别设置 Total、Tail 范围，两个端点均填 0 即自动选择。停止后可在「分析结果」导出 CSV。
 
 启用分析并选通道。基线窗和寻峰窗从波形起点计时，Total 与 Tail 相对峰位置设置，单位 ns。Tail 必须在 Total 内。积分为扣基线、按极性修正后的 ADC 和乘采样间隔。TTR = Tail / Total，要求 Total 为正。查看二维分布，积分窗越界时缩短窗口或调整触发位置。
 
