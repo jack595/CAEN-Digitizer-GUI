@@ -10,12 +10,12 @@
 
 <p align="center">
   <a href="https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe"><img src="docs/images/stable-en.svg" alt="Download stable v4.0.2 for Windows 10/11 x64" width="218" height="54"></a>
-  <a href="https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.1.exe"><img src="docs/images/preview-en.svg" alt="Download v5.0.0-preview.1 for Windows 10/11 x64" width="218" height="54"></a>
+  <a href="https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.5.exe"><img src="docs/images/preview-en.svg" alt="Download v5.0.0-preview.5 for Windows 10/11 x64" width="218" height="54"></a>
 </p>
 
 <p align="center">
   <strong>Stable</strong> for DT5751, DT5720B (4 CH), DT5730S and DT5742 on USB.<br>
-  <strong>Preview</strong> for more models, VME, optical links and 751 DES. New configurations await hardware tests.
+  <strong>Preview</strong> for more models, VME, optical links and 751 DES. Try delay compensation on 751 and 720.
 </p>
 
 ![DT5730S live view with eight simulated pulses, voltage scale and trigger markers](docs/images/dt5730s-live-en.png)
@@ -33,7 +33,7 @@ Use **WaveDump standard waveform recording firmware**. CoMPASS DPP firmware is i
 | DT5730S | [v4 stable](#downloads) | [8 CH](docs/DT5730S.md#first-waveform) |
 | DT5742 | [v4 stable](#downloads) | [16 CH](docs/Manual-en.md#dt5742--your-first-waveform) |
 | N6742, N6742B, DT5742B | [v4 test](#downloads) | [DT5742](docs/Manual-en.md#n6742--n6742b) |
-| N6751, V1751, VX1751 | [v5 preview](#downloads) | [751](docs/Preview-v5-en.md#model-list) |
+| N6751, V1751, VX1751<br>V1751C, VX1751C | [v5 preview](#downloads) | [751](docs/Preview-v5-en.md#model-list) |
 | DT5720B (2 CH), N6720, V1720 | [v5 preview](#downloads) | [720](docs/Preview-v5-en.md#model-list) |
 | DT5730, N6730, V1730 | [v5 preview](#downloads) | [730](docs/Preview-v5-en.md#model-list) |
 | V1742, VX1742, V1742B | [v5 preview](#downloads) | [742](docs/Preview-v5-en.md#model-list) |
@@ -44,11 +44,13 @@ Use **WaveDump standard waveform recording firmware**. CoMPASS DPP firmware is i
 
 ## Downloads
 
-| Windows x64 | [Stable v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2) | [v5 Preview 1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.1) |
+| Windows x64 | [Stable v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2) | [v5 Preview 5](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.5) |
 | --- | --- | --- |
-| 10 / 11 | [Installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe) | [Installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.1.exe) |
-| 7 SP1 | [Win7 installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe) | [Win7 installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.1.exe) |
+| 10 / 11 | [Installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe) | [Installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.5.exe) |
+| 7 SP1 | [Win7 installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe) | [Win7 installer](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.5.exe) |
 | 10 / 11 portable | [ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Portable_v4.0.2.zip) | — |
+
+**Preview 5** · [V1751C setup and delay compensation](docs/Preview-v5-en.md#delay-compensation) · [Four TTL profiles](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/V1751C_TTL_AutoDelay_Profiles_v5.0.0-preview.5.zip)
 
 **Before installing** · Stop recording, close the GUI and back up profiles. The preview updates the existing installation. Windows 7 requires a compatible driver in advance.
 
@@ -66,7 +68,7 @@ Use **WaveDump standard waveform recording firmware**. CoMPASS DPP firmware is i
 
 Compare the installer’s SHA-256 with the matching list. In PowerShell, run `Get-FileHash -Algorithm SHA256` followed by the downloaded file path.
 
-[Stable checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS.txt) · [Preview checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/SHA256SUMS.txt) · [DT5751 Win7 v2.1.20](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v2.1.20) · [All releases](https://github.com/jack595/CAEN-Digitizer-GUI/releases)
+[Stable checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS.txt) · [Preview checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/SHA256SUMS.txt) · [DT5751 Win7 v2.1.20](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v2.1.20) · [All releases](https://github.com/jack595/CAEN-Digitizer-GUI/releases)
 
 </details>
 
@@ -91,7 +93,7 @@ Open a screenshot to see the controls at full size. All examples use simulated d
 
 ## User guides
 
-**[Stable manual](docs/Manual-en.md)** · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-en.pdf) · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-zh.pdf) · **[v5 connection guide](docs/Preview-v5-en.md)** · [v5 quick start](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/V5-GUIDE.txt)
+**[Stable manual](docs/Manual-en.md)** · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-en.pdf) · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-zh.pdf) · **[v5 connection guide](docs/Preview-v5-en.md)** · [v5 quick start](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/V5-GUIDE.txt)
 
 - **DT5751 and DT5720B** · [Relative thresholds](docs/Manual-en.md#3-set-the-baseline-and-trigger-threshold) · [DT5720B time over threshold](docs/Manual-en.md#dt5720b--trigger-mode-and-time-over-threshold) · [PSD gates](docs/Manual-en.md#6-analyze-pulses-with-psdttr) · [Counter](docs/Manual-en.md#10-counter) · [Occupancy](docs/Manual-en.md#7-monitor-occupancy) · [Cycles and replay](docs/Manual-en.md#5-record-repeat-and-replay)
 - **DT5730S** · [Baselines and coincidence](docs/Manual-en.md#dt5730s--baseline-and-coincidence) · [CH0 + CH2 example, 96 ns](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/DT5730S_CH0_CH2_96ns.json) · [ADC status and recovery](docs/DT5730S.md#adc-status-and-recovery)

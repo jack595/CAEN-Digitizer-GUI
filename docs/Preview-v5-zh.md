@@ -1,10 +1,10 @@
 # CAEN Digitizer GUI v5 连接指南
 
-[返回首页](../README.zh-CN.md) · [完整型号表](#完整型号表) · [连接方式](#选择驱动和连接参数) · [English](Preview-v5-en.md) · [预览版下载页](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.1) · [稳定版 v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2)
+[返回首页](../README.zh-CN.md) · [完整型号表](#完整型号表) · [连接方式](#选择驱动和连接参数) · [English](Preview-v5-en.md) · [预览版下载页](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.5) · [稳定版 v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2)
 
 需要试用新机型或连接方式时，可以安装预览版。**安装程序会更新已有的 GUI。** 安装前请停止录制、退出程序并备份配置。正式测量建议继续使用已在本机和板卡上验证过的版本。
 
-[Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.1.exe) · [Windows 7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.1.exe) · [SHA-256 校验清单](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/SHA256SUMS.txt)
+[Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.5.exe) · [Windows 7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.5.exe) · [SHA-256 校验清单](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/SHA256SUMS.txt)
 
 ## 连接一块采集卡，或打开已有数据
 
@@ -36,12 +36,12 @@
 
 ## 完整型号表
 
-下表列出预览版可选择的布局。请同时核对型号和物理通道数。**新增板卡和连接组合均为试验性支持**，本版测试使用模拟数据。USB 直连的 DT5751、四路 DT5720B、DT5730S 和 DT5742 优先使用[稳定版 v4.0.2](../README.zh-CN.md#下载)。N6742 和 N6742B 在两个版本中都仍待实机验证。
+下表列出预览版可选择的布局。请同时核对型号和物理通道数。**新增板卡和连接组合均为试验性支持**，请先用已知信号检查当前接线。USB 直连的 DT5751、四路 DT5720B、DT5730S 和 DT5742 优先使用[稳定版 v4.0.2](../README.zh-CN.md#下载)。N6742 和 N6742B 在两个版本中都仍待实机验证。
 
 | 系列 | 通道数 | 启动页型号 |
 | --- | --- | --- |
 | 751 | 4 | DT5751, N6751 |
-| 751 | 8 | V1751, VX1751 |
+| 751 | 8 | V1751, VX1751, V1751C, VX1751C |
 | 720 | 2 | DT5720, DT5720B, DT5720C, DT5720D, N6720, N6720C, N6720D |
 | 720 | 4 | DT5720, DT5720B, N6720, N6720B |
 | 720 | 8 | V1720, VX1720 |
@@ -67,8 +67,19 @@
 
 图中是 V1742 的离线布局。上方通道按钮控制波形显示，右侧分组控制实际采集，下方「保存通道」控制按通道输出的文件。「BIN.GZ · 整组」保留完整采集组。32 路版的 TR0 和 TR1 相互独立。跨两半区域做时间差或符合分析时，请使用全局软件触发或外触发。
 
+## 延迟补偿
+
+使用 V1751C 和 V1718 时，先选择 USB → V1718。第一台桥接器可试 Link 0。若**采集卡**的拨轮为 `4321`，VME 基地址填 `43210000`。V1718 自身拨轮的 `00` 不能代替采集卡地址。
+
+[下载 V1751C 的四套 TTL 配置](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/V1751C_TTL_AutoDelay_Profiles_v5.0.0-preview.5.zip)。解压后选择与工作台采样率一致的 JSON。配置使用 CH1、CH3，单段约 20 µs，默认只监视。使用 2 GS/s DES 前请断开 CH0、CH2、CH4、CH6 的输入线。应用前核对输入电平、基线和接线。
+
+1. 在 751 或 720 工作台的「设置 → 触发与采样」选择外触发序列。选择与实际信号匹配的 TRG IN 电平。
+2. 需要在外触发后约 5 ms 和 10 ms 各采一段时，追加 2 次，间隔填 **5000 µs**。只需要 5 ms 时，追加 1 次。各段之间有采样空档。
+3. 选择「延迟补偿 → 自动」，应用配置并开始监视。每轮默认用前 30 个完整序列校准，10 Hz 时约需 3 秒，随后滚动更新。手动模式给每个目标时刻减去相同的提前量。旧配置默认关闭补偿。
+4. 按实际需要选择保存目录和开启录制。全程统计及录制包含校准阶段，各段均值、标准差和合格率只统计校准后的配对事例。启用补偿时，配对表增加 `advance_us`、`scheduled_us` 和 `phase`。按原目标判断超差，离线分析使用 `actual_us`。补偿无法消除随机抖动。
+
 ## 已验证范围
 
-四个系列的工作台已在 Windows 上打开检查。自动化测试覆盖了 11 组模拟配置，包括 751 DES 和高编号通道。新机型与控制器组合、实机采集、驱动绑定及原生 Win7 安装仍待验证。原有的采集和分析操作可查阅[中文手册](Manual-zh.md)。
+四个系列的工作台已在 Windows 上打开检查。自动化测试覆盖了 11 组模拟配置，包括 751 DES 和高编号通道。此前已在 V1751C 和 V1718 上短测 1 GS/s 和 2 GS/s TTL 外触发。关闭补偿后回放 870 个历史事例，配对表与原记录一致。自动补偿已通过离线模拟，**实际补偿精度和原生 Win7 安装仍待验证**。原有的采集和分析操作可查阅[中文手册](Manual-zh.md)。
 
 ↑ [完整型号表](#完整型号表) · [返回首页](../README.zh-CN.md)

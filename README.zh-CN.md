@@ -10,12 +10,12 @@
 
 <p align="center">
   <a href="https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe"><img src="docs/images/stable-zh.svg" alt="下载 Windows 10/11 x64 稳定版 v4.0.2" width="218" height="54"></a>
-  <a href="https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.1.exe"><img src="docs/images/preview-zh.svg" alt="下载 Windows 10/11 x64 预览版 v5.0.0-preview.1" width="218" height="54"></a>
+  <a href="https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.5.exe"><img src="docs/images/preview-zh.svg" alt="下载 Windows 10/11 x64 预览版 v5.0.0-preview.5" width="218" height="54"></a>
 </p>
 
 <p align="center">
   <strong>稳定版</strong>适用于 USB 直连的 DT5751、DT5720B（4 路）、DT5730S 和 DT5742。<br>
-  <strong>预览版</strong>可试用更多机型、VME、光纤连接和 751 DES，新增组合仍待实机验证。
+  <strong>预览版</strong>可试用更多机型、VME、光纤连接和 751 DES，可在 751 和 720 上试用外触发延迟补偿。
 </p>
 
 ![DT5730S 实时采集页面，八路模拟脉冲、电压刻度和触发标线](docs/images/dt5730s-live-zh.png)
@@ -33,7 +33,7 @@
 | DT5730S | [稳定](#下载) | [8 路](docs/DT5730S.md#中文操作指南) |
 | DT5742 | [稳定](#下载) | [16 路](docs/Manual-zh.md#dt5742--第一条波形与采样窗口) |
 | N6742、N6742B<br>DT5742B | [试验](#下载) | [DT5742](docs/Manual-zh.md#n6742--n6742b) |
-| N6751<br>V1751、VX1751 | [预览](#下载) | [751](docs/Preview-v5-zh.md#完整型号表) |
+| N6751<br>V1751、VX1751<br>V1751C、VX1751C | [预览](#下载) | [751](docs/Preview-v5-zh.md#完整型号表) |
 | DT5720B（2 路）<br>N6720、V1720 | [预览](#下载) | [720](docs/Preview-v5-zh.md#完整型号表) |
 | DT5730<br>N6730、V1730 | [预览](#下载) | [730](docs/Preview-v5-zh.md#完整型号表) |
 | V1742、VX1742<br>V1742B | [预览](#下载) | [742](docs/Preview-v5-zh.md#完整型号表) |
@@ -44,11 +44,13 @@
 
 ## 下载
 
-| Windows x64 | [稳定版 v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2) | [v5 预览版 1](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.1) |
+| Windows x64 | [稳定版 v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2) | [v5 预览版 5](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.5) |
 | --- | --- | --- |
-| 10 / 11 | [安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe) | [安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.1.exe) |
-| 7 SP1 | [Win7 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe) | [Win7 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.1.exe) |
+| 10 / 11 | [安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe) | [安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.5.exe) |
+| 7 SP1 | [Win7 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe) | [Win7 安装包](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.5.exe) |
 | 10 / 11 便携版 | [ZIP](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Portable_v4.0.2.zip) | — |
+
+**预览版 5** · [V1751C 连接与延迟补偿](docs/Preview-v5-zh.md#延迟补偿) · [下载 4 套 TTL 配置](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/V1751C_TTL_AutoDelay_Profiles_v5.0.0-preview.5.zip)
 
 **安装前**请停止录制，退出软件并备份配置。预览版会更新已有安装。Windows 7 需预装兼容驱动。
 
@@ -66,7 +68,7 @@
 
 在 PowerShell 中输入 `Get-FileHash -Algorithm SHA256`，空格后加上下载文件的路径。请与对应版本校验清单中同名文件的 SHA-256 比对。
 
-[稳定版校验清单](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS.txt) · [预览版校验清单](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/SHA256SUMS.txt) · [DT5751 Win7 v2.1.20](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v2.1.20) · [所有版本](https://github.com/jack595/CAEN-Digitizer-GUI/releases)
+[稳定版校验清单](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS.txt) · [预览版校验清单](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/SHA256SUMS.txt) · [DT5751 Win7 v2.1.20](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v2.1.20) · [所有版本](https://github.com/jack595/CAEN-Digitizer-GUI/releases)
 
 </details>
 
@@ -91,7 +93,7 @@
 
 ## 使用指南
 
-**[稳定版在线手册](docs/Manual-zh.md)** · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-zh.pdf) · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-en.pdf) · **[v5 连接指南](docs/Preview-v5-zh.md)** · [v5 快速入门](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.1/V5-GUIDE.txt)
+**[稳定版在线手册](docs/Manual-zh.md)** · [中文 PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-zh.pdf) · [English PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-en.pdf) · **[v5 连接指南](docs/Preview-v5-zh.md)** · [v5 快速入门](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/V5-GUIDE.txt)
 
 - **DT5751 和 DT5720B** · [相对阈值](docs/Manual-zh.md#3-设置基线与相对阈值) · [DT5720B 最短过阈时间](docs/Manual-zh.md#dt5720b--触发方式与最短过阈时间) · [PSD 积分区间](docs/Manual-zh.md#6-设置-psdttr-积分和筛选) · [计数器](docs/Manual-zh.md#10-计数器) · [占有率](docs/Manual-zh.md#7-监测占有率) · [周期录制与回放](docs/Manual-zh.md#5-记录周期测量与回放)
 - **DT5730S** · [基线、阈值与符合](docs/Manual-zh.md#dt5730s--基线阈值与符合触发) · [CH0 + CH2 配置示例，96 ns](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/DT5730S_CH0_CH2_96ns.json) · [ADC 状态与恢复](docs/DT5730S.md#adc-温度与恢复)
