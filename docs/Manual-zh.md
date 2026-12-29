@@ -1,6 +1,6 @@
-# CAEN Digitizer Readout 4.0.2
+# CAEN Digitizer Readout 4.0.3
 
-[返回首页](../README.zh-CN.md)　·　[English](Manual-en.md)　·　[PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/Manual-zh.pdf)　·　[v5 连接指南](Preview-v5-zh.md)
+[返回首页](../README.zh-CN.md)　·　[English](Manual-en.md)　·　[PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/Manual-zh.pdf)　·　[v5 连接指南](Preview-v5-zh.md)
 
 ## 手册目录
 
@@ -30,7 +30,7 @@ DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.2.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v4.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/SHA256SUMS-Win7.txt)
 
 **Win7 兼容候选版，支持 DT5751、DT5720B、DT5730S 和 DT5742 / N6742。** 需预装兼容的 CAEN USB 驱动。本包不会安装或替换 USB 驱动，Win7 实机采集待验证。
 
@@ -41,7 +41,7 @@ DT5751 + DT5720B + DT5730S + DT5742 / N6742 · © 2026 Xiaojie Luo and ChatGPT
 
 ## Windows 10/11 x64
 
-**[下载 Windows 10/11 x64 安装包 · v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/CAEN_Digitizer_Readout_Setup_v4.0.2.exe)**
+**[下载 Windows 10/11 x64 安装包 · v4.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/CAEN_Digitizer_Readout_Setup_v4.0.3.exe)**
 
 Windows 10/11 x64。以管理员身份运行安装包，已含 CAEN USB 1.2.3.20 和运行库。可先安装再连接板卡。Full 另含 DT5751 / DT5720B 光产额插件。
 
@@ -57,7 +57,7 @@ DT5751 独立章节含硬件符合、计数器、光产额与 ROOT 转换。所�
 
 ## DT5720B · 首次采集
 
-**升级至 v4.0.2** 先停止采集并退出旧版。安装完成并通过运行库自检后，安装器会清理已识别的旧版和预览版。保留数据、个人配置和共享驱动。若提示未清理，请关闭旧版后重试，或到“程序和功能”中卸载旧版。安装时选择 Full 可使用光产额插件。
+**升级至 v4.0.3** 先停止采集并退出旧版。安装完成并通过运行库自检后，安装器会清理已识别的旧版和预览版。保留数据、个人配置和共享驱动。若提示未清理，请关闭旧版后重试，或到“程序和功能”中卸载旧版。安装时选择 Full 可使用光产额插件。
 
 **连接** 选择 DT5720B，连接 USB 0。使用 WaveDump 标准波形固件。四路 12 位 ADC，250 MS/s，每点 4 ns。检查序列号。初次建议 1024 点、后触发 50%、仅软件触发。应用配置后开始监视，发送软件触发或启用 10 Hz 自动触发。
 
@@ -111,7 +111,7 @@ DT5751 的最低符合路数在「触发逻辑」选择「符合」后出现。�
 
 **软件筛选** 若需要相邻两路参与多路符合，可选自触发加软件筛选。让各路过阈沿都落在同一条记录内。分别核对硬件与筛选后计数，检查 USB 读出损失。
 
-[DT5730S 指南及 ADC 状态](DT5730S.md#中文操作指南) · [CH0 和 CH2 配置示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.2/DT5730S_CH0_CH2_96ns.json)
+[DT5730S 指南及 ADC 状态](DT5730S.md#中文操作指南) · [CH0 和 CH2 配置示例](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/DT5730S_CH0_CH2_96ns.json)
 
 DT5730S 新版电压显示与基线校准待实机复测。DT5720B 外部信号测试待完成。
 
@@ -247,7 +247,9 @@ DT5730S 新版电压显示与基线校准待实机复测。DT5720B 外部信号�
 
 ## 4. 设置 DT5751 硬件符合
 
-本功能适用于 **ROC 4.16 / AMC 0.7** 波形固件。最低符合路数指同一符合窗内过阈的不同触发通道数。同一通道重复过阈仍只算一路。
+请使用 WaveDump 标准波形固件。同一符合窗内，每个触发通道只计一次。黄色提示表示该固件组合有待实测。应用配置和开始采集前都会回读触发寄存器，读回不一致时会阻止采集。
+
+DT5751 现在可以识别带前导零和不带前导零的版本号。对于可识别但有待验证的波形固件组合，请先用已知信号测试。核对触发源、最低符合路数和符合窗。若校验失败，打开 **设备详情**，复制诊断信息并确认原设置是否已恢复，再决定是否重试。软件不会刷写固件。
 
 1. 先用 **OR** 逐路确认极性、基线、相对阈值和触发率。四路共用极性。停止采集，在 **设置 → 触发与采样** 关闭外触发序列，选择 **符合**。
 2. 在 **通道输入** 勾选参与的 **触发源**。软件会同时启用这些通道的采集。仅观察的通道只勾选采集。波形图上方的勾选框只影响显示。
@@ -262,6 +264,12 @@ DT5730S 新版电压显示与基线校准待实机复测。DT5720B 外部信号�
 | CH0、CH1、CH2 | 至少 2 路 | 任意两路或三路 |
 | CH0 至 CH3 | 至少 3 路 | 任意三路或四路 |
 | 任意 2–4 路 | 全部 | 每条所选通道都要过阈 |
+
+**DT5751 双路正脉冲实测**
+
+![CH2 比 CH1 早约 69 ns 过阈，两路单独触发均为 10 Hz。](images/dt5751-coincidence.png)
+
+CH2 比 CH1 早约 69 ns 过阈，两路单独触发均为 10 Hz。 在 ROC 4.16 / AMC 0.7 的 DT5751 上，选择 CH1 和 CH2，要求两路同时满足条件。56 ns 窗下 3 秒内为 0 个事例，64 ns 窗下 4 秒为 13 个，72 ns 窗下 3 秒为 30 个，80 ns 窗下 6 秒为 60 个。将任一路阈值提高到脉冲幅度以上，符合计数均降至零。80 ns 仅适用于本例，实际应根据两路过阈时差和抖动选择时间窗。
 
 ### 4.1 核对设置和记录
 

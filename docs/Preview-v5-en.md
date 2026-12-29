@@ -1,10 +1,12 @@
 # CAEN Digitizer GUI v5 · Connection guide
 
-[Home](../README.md) · [Model list](#model-list) · [Connection](#choose-a-connection-and-driver) · [简体中文](Preview-v5-zh.md) · [Preview 5 release](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.5) · [Stable v4.0.2](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.2)
+[Home](../README.md) · [Model list](#model-list) · [Connection](#choose-a-connection-and-driver) · [简体中文](Preview-v5-zh.md) · [Preview 6 release](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.6) · [Stable v4.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.3)
 
 Use this preview to try a new board layout or connection. **The installer updates the existing GUI.** Stop recording, close the application and back up profiles first. For a production run, keep the version you have validated with your own hardware.
 
-[Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.5.exe) · [Windows 7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.5.exe) · [SHA-256 checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/SHA256SUMS.txt)
+[Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.6.exe) · [Windows 7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.6.exe) · [SHA-256 checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/SHA256SUMS.txt)
+
+**DT5751** · Both versions check the trigger registers when applying coincidence settings and before starting. [Review the setup and CH1/CH2 bench test](Manual-en.md#4-set-up-dt5751-hardware-coincidence)
 
 ## Detect a board or open a recording
 
@@ -36,7 +38,7 @@ For a CONET connection through a VME bridge, select the bridge route and enter t
 
 ## Model list
 
-The table lists the layouts available in Preview 5. Match both the model and physical channel count. **All new board and connection combinations are experimental.** Check your setup with a known signal before recording. For direct USB on DT5751, four-channel DT5720B, DT5730S or DT5742, start with [stable v4.0.2](../README.md#downloads). N6742 and N6742B are experimental in both versions.
+The table lists the layouts available in Preview 6. Match both the model and physical channel count. **All new board and connection combinations are experimental.** Check your setup with a known signal before recording. For direct USB on DT5751, four-channel DT5720B, DT5730S or DT5742, start with [stable v4.0.3](../README.md#downloads). N6742 and N6742B are experimental in both versions.
 
 | Family | Inputs | Model shown in the launcher |
 | --- | --- | --- |
@@ -71,7 +73,7 @@ The V1742 example is offline. The top channel buttons control visibility, the ri
 
 For V1751C through a V1718, choose USB → V1718 and try Link 0 for the first bridge. If the **digitizer** switches read `4321`, enter `43210000` as the VME base. The V1718 bridge switch value `00` is a separate setting.
 
-[Download four V1751C TTL profiles](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.5/V1751C_TTL_AutoDelay_Profiles_v5.0.0-preview.5.zip). Extract the ZIP and load a JSON file matching your sampling rate. The profiles monitor CH1 and CH3 with approximately 20 µs per record and recording off. Disconnect CH0, CH2, CH4 and CH6 before applying 2 GS/s DES. Check levels, baselines and wiring before applying a profile.
+[Download four V1751C TTL profiles](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/V1751C_TTL_AutoDelay_Profiles_v5.0.0-preview.6.zip). Extract the ZIP and load a JSON file matching your sampling rate. The profiles monitor CH1 and CH3 with approximately 20 µs per record and recording off. Disconnect CH0, CH2, CH4 and CH6 before applying 2 GS/s DES. Check levels, baselines and wiring before applying a profile.
 
 1. In the 751 or 720 workspace, select **External trigger train** under **Settings → Trigger & sampling**. Match the TRG IN level to the source.
 2. To capture at 5 and 10 ms after each external trigger, set two extra pulses and **5000 µs** spacing. For 5 ms only, choose one extra pulse. There are gaps between records.
