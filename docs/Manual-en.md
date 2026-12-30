@@ -1,6 +1,6 @@
-# CAEN Digitizer Readout 4.0.3
+# CAEN Digitizer Readout 4.0.5
 
-[Home](../README.md)　·　[简体中文](Manual-zh.md)　·　[PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/Manual-en.pdf)　·　[v5 connection guide](Preview-v5-en.md)
+[Home](../README.md)　·　[简体中文](Manual-zh.md)　·　[PDF](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.5/Manual-en.pdf)　·　[v5 connection guide](Preview-v5-en.md)
 
 ## Contents
 
@@ -30,7 +30,7 @@ Stop acquisition and close older copies before upgrading. After the runtime chec
 
 ## Windows 7 SP1 x64
 
-**[Windows 7 SP1 x64 · v4.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.3.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/SHA256SUMS-Win7.txt)
+**[Windows 7 SP1 x64 · v4.0.5](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.5/CAEN_Digitizer_Readout_Setup_Win7_x64_v4.0.5.exe)** · [SHA-256 · Win7](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.5/SHA256SUMS-Win7.txt)
 
 **Win7 compatibility candidate for DT5751, DT5720B, DT5730S and DT5742 / N6742.** Requires a working CAEN USB driver. Setup leaves USB drivers unchanged. Native Win7 acquisition is pending verification.
 
@@ -41,7 +41,7 @@ Stop acquisition and close older copies before upgrading. After the runtime chec
 
 ## Windows 10/11 x64
 
-**[Download the Windows 10/11 x64 installer · v4.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/CAEN_Digitizer_Readout_Setup_v4.0.3.exe)**
+**[Download the Windows 10/11 x64 installer · v4.0.5](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.5/CAEN_Digitizer_Readout_Setup_v4.0.5.exe)**
 
 Run setup as administrator on Windows 10/11 x64. CAEN USB 1.2.3.20 and runtimes are included. You can connect later. Full adds DT5751 / DT5720B light yield.
 
@@ -57,7 +57,7 @@ The DT5751 section includes hardware coincidence, counting, light yield and ROOT
 
 ## DT5720B · First acquisition
 
-**Upgrade to v4.0.3** Stop acquisition and exit older copies. After the runtime self-check, Setup removes recognized older releases and previews. Your recordings, preferences and shared drivers remain. If cleanup is incomplete, close the previous version and retry or remove it through Programs and Features. Choose Full for the optional light yield plugin.
+**Upgrade to v4.0.5** Stop acquisition and exit older copies. After the runtime self-check, Setup removes recognized older releases and previews. Your recordings, preferences and shared drivers remain. If cleanup is incomplete, close the previous version and retry or remove it through Programs and Features. Choose Full for the optional light yield plugin.
 
 **Connect** Select DT5720B and connect USB 0 with WaveDump waveform recording firmware. Verify the serial number. The four 12-bit channels sample every 4 ns at 250 MS/s. Start with 1024 samples, 50% post-trigger and software triggers only. Apply settings, start monitoring and trigger manually or automatically at 10 Hz.
 
@@ -111,7 +111,7 @@ Simulated example with positive pulses. CH0 uses 100 mV and CH2 uses 80 mV.
 
 **Self-Trigger + Software Filter** Use this for combinations including adjacent sources. Capture all crossings in one record. Compare hardware and accepted counts. Check for USB losses before interpreting rates.
 
-[DT5730S guide and ADC status](DT5730S.md) · [CH0 and CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.3/DT5730S_CH0_CH2_96ns.json)
+[DT5730S guide and ADC status](DT5730S.md) · [CH0 and CH2 example](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v4.0.5/DT5730S_CH0_CH2_96ns.json)
 
 The new DT5730S voltage display and baseline calibration need live verification. DT5720B external pulse tests are pending.
 
@@ -293,7 +293,13 @@ USB latency and host scheduling affect the spacing. Keep `trigger_pairs.csv` and
 
 ## 5. Record, repeat and replay
 
-Select a writable Parent folder and turn **Record data** on. Choose **Compressed BIN** for compact raw events, **WaveDump DAT** for per-channel binary waveforms with headers, or **WaveDump TXT** for readable output. Start recording and stop normally to finalize the timestamped run and its capture manifest.
+In **Live acquisition**, the file format and folder stay below the waveform. Small windows show them in one row, even with a firmware warning. Click **Browse** to choose a writable parent folder and **Save folder** to remember it.
+
+![DT5751 file format, folder, Browse and Save folder controls in a small window](images/dt5751-recording-en.png)
+
+*Offline example with simulated firmware revisions. Verify coincidence with known pulses after a successful register check.*
+
+Turn **Record data** on. Choose **Compressed BIN** for compact raw events, **WaveDump DAT** for per-channel binary waveforms with headers, or **WaveDump TXT** for readable output. Start recording and stop normally to finalize the timestamped run and its capture manifest.
 
 For a batch, enable **Cycle recording** in Settings. Set acquisition duration (default 10 min), sleep between cycles (default 0 min) and a finite cycle count or repeat until stopped. Select the parent directory and start the batch from Live acquisition. Each cycle receives its own directory. Preserve the entire batch, including metadata, when moving it for analysis.
 

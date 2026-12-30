@@ -1,12 +1,12 @@
 # CAEN Digitizer GUI v5 · Connection guide
 
-[Home](../README.md) · [Model list](#model-list) · [Connection](#choose-a-connection-and-driver) · [简体中文](Preview-v5-zh.md) · [Preview 6 release](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.6) · [Stable v4.0.3](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.3)
+[Home](../README.md) · [Model list](#model-list) · [Connection](#choose-a-connection-and-driver) · [简体中文](Preview-v5-zh.md) · [Preview 7 release](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v5.0.0-preview.7) · [Stable v4.0.5](https://github.com/jack595/CAEN-Digitizer-GUI/releases/tag/v4.0.5)
 
 Use this preview to try a new board layout or connection. **The installer updates the existing GUI.** Stop recording, close the application and back up profiles first. For a production run, keep the version you have validated with your own hardware.
 
-[Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.6.exe) · [Windows 7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.6.exe) · [SHA-256 checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/SHA256SUMS.txt)
+[Windows 10/11 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.7/CAEN_Digitizer_GUI_Setup_x64_v5.0.0-preview.7.exe) · [Windows 7 SP1 x64](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.7/CAEN_Digitizer_GUI_Setup_Win7_x64_v5.0.0-preview.7.exe) · [SHA-256 checksums](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.7/SHA256SUMS.txt) · [User manual](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.7/Manual-en.pdf)
 
-**DT5751** · Both versions check the trigger registers when applying coincidence settings and before starting. [Review the setup and CH1/CH2 bench test](Manual-en.md#4-set-up-dt5751-hardware-coincidence)
+**DT5751** · All three versions check the trigger registers when applying coincidence settings and before starting. [Review the setup and CH1/CH2 bench test](Manual-en.md#4-set-up-dt5751-hardware-coincidence)
 
 ## Detect a board or open a recording
 
@@ -17,6 +17,14 @@ Use this preview to try a new board layout or connection. **The installer update
 3. Click **Detect digitizer**. Check the model, channel count, serial number and firmware. Choose **Connect & open**. Use **Save connection** to reuse the link settings later. Work with one digitizer at a time.
 4. Start with a short software-triggered run. Verify channel mapping with a known pulse, then record a short sample and replay it before taking data.
 5. For **offline playback**, choose the family and model manually. Match the original channel count and DES mode. Keep the complete recording folder with its metadata, event indexes and calibration tables.
+
+### Detection timeout
+
+**Detect digitizer** starts a five-second countdown. Select **Cancel detection** at any time. If detection times out, your entries remain available for editing and you can still work offline.
+
+1. Check crate and board power, the USB cable and whether another program is using the device.
+2. For a V1718, verify the bridge USB link and the **digitizer’s VME base address**. The bridge dials marked 00 do not identify the digitizer address.
+3. Wait for Windows to release the previous connection, then choose **Retry for 15 s**. If it still times out, open **Connections & drivers** and check the connection type. Detection leaves acquisition settings unchanged.
 
 ## Choose a connection and driver
 
@@ -38,7 +46,7 @@ For a CONET connection through a VME bridge, select the bridge route and enter t
 
 ## Model list
 
-The table lists the layouts available in Preview 6. Match both the model and physical channel count. **All new board and connection combinations are experimental.** Check your setup with a known signal before recording. For direct USB on DT5751, four-channel DT5720B, DT5730S or DT5742, start with [stable v4.0.3](../README.md#downloads). N6742 and N6742B are experimental in both versions.
+The table lists the layouts available in Preview 7. Match both the model and physical channel count. **All new board and connection combinations are experimental.** Check your setup with a known signal before recording. For direct USB on DT5751, four-channel DT5720B, DT5730S or DT5742, start with [stable v4.0.5](../README.md#downloads). N6742 and N6742B are experimental in both versions.
 
 | Family | Inputs | Model shown in the launcher |
 | --- | --- | --- |
@@ -73,7 +81,7 @@ The V1742 example is offline. The top channel buttons control visibility, the ri
 
 For V1751C through a V1718, choose USB → V1718 and try Link 0 for the first bridge. If the **digitizer** switches read `4321`, enter `43210000` as the VME base. The V1718 bridge switch value `00` is a separate setting.
 
-[Download four V1751C TTL profiles](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.6/V1751C_TTL_AutoDelay_Profiles_v5.0.0-preview.6.zip). Extract the ZIP and load a JSON file matching your sampling rate. The profiles monitor CH1 and CH3 with approximately 20 µs per record and recording off. Disconnect CH0, CH2, CH4 and CH6 before applying 2 GS/s DES. Check levels, baselines and wiring before applying a profile.
+[Download four V1751C TTL profiles](https://github.com/jack595/CAEN-Digitizer-GUI/releases/download/v5.0.0-preview.7/V1751C_TTL_AutoDelay_Profiles_v5.0.0-preview.7.zip). Extract the ZIP and load a JSON file matching your sampling rate. The profiles monitor CH1 and CH3 with approximately 20 µs per record and recording off. Disconnect CH0, CH2, CH4 and CH6 before applying 2 GS/s DES. Check levels, baselines and wiring before applying a profile.
 
 1. In the 751 or 720 workspace, select **External trigger train** under **Settings → Trigger & sampling**. Match the TRG IN level to the source.
 2. To capture at 5 and 10 ms after each external trigger, set two extra pulses and **5000 µs** spacing. For 5 ms only, choose one extra pulse. There are gaps between records.
@@ -81,6 +89,8 @@ For V1751C through a V1718, choose USB → V1718 and try Link 0 for the first br
 4. To record, choose a parent folder and enable recording. Run totals and recordings include calibration. Per-step means, standard deviations and pass rates use matched data after calibration. Compensation adds `advance_us`, `scheduled_us` and `phase` to the pair index. Tolerance uses the original targets. Analyze `actual_us` because random jitter remains.
 
 ## Verification status
+
+Preview 7 passed 201 Windows offline tests, including simulated driver hangs, cancellation, unexpected exits and retries. Timeout with an empty V1718 bridge and detection after reconnecting the V1751 still need a bench test.
 
 The four workspaces were opened on Windows. Automated checks covered 11 simulated configurations including 751 DES and higher channel numbers. Earlier V1751C and V1718 tests covered TTL input at 1 and 2 GS/s. With compensation off, replaying 870 recorded events reproduced the original pair tables. Automatic compensation passed offline simulation. **Live compensation accuracy and native Windows 7 installation still need testing.** The [earlier manual](Manual-en.md) covers the existing acquisition and analysis workflows.
 
